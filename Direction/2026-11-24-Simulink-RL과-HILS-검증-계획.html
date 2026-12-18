@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr"><head><title>2026-11-24 Simulink RL과 HILS 검증 계획</title><meta charset="utf-8"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto Sans KR:wght@400;700&amp;family=Noto Sans KR:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="LabNote"/><meta property="og:title" content="2026-11-24 Simulink RL과 HILS 검증 계획"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="2026-11-24 Simulink RL과 HILS 검증 계획"/><meta name="twitter:description" content="Simulink RL과 A→B→HILS 검증 계획 (ChatGPT 대화 후반부) Source ChatGPT 공유 링크 · 원 대화 제목 “LQR 제어 설명” (2026-11-05 시작) chatgpt.com/share/6b055cd4-5f18-83ee-a31c-f85b11270a45 대화 전반부(LQR 개념·Q/R·커플링·외란·PID 비교)는 이미 LQR과 Q-learning에 정리돼 있어 연구 방향을 다룬 후반부(내 질문 6개)만 보존함."/><meta property="og:description" content="Simulink RL과 A→B→HILS 검증 계획 (ChatGPT 대화 후반부) Source ChatGPT 공유 링크 · 원 대화 제목 “LQR 제어 설명” (2026-11-05 시작) chatgpt.com/share/6b055cd4-5f18-83ee-a31c-f85b11270a45 대화 전반부(LQR 개념·Q/R·커플링·외란·PID 비교)는 이미 LQR과 Q-learning에 정리돼 있어 연구 방향을 다룬 후반부(내 질문 6개)만 보존함."/><meta property="og:image:alt" content="Simulink RL과 A→B→HILS 검증 계획 (ChatGPT 대화 후반부) Source ChatGPT 공유 링크 · 원 대화 제목 “LQR 제어 설명” (2026-11-05 시작) chatgpt.com/share/6b055cd4-5f18-83ee-a31c-f85b11270a45 대화 전반부(LQR 개념·Q/R·커플링·외란·PID 비교)는 이미 LQR과 Q-learning에 정리돼 있어 연구 방향을 다룬 후반부(내 질문 6개)만 보존함."/><meta property="og:image" content="https://yusik36.github.io/research-notes/static/og-image.png"/><meta property="og:image:url" content="https://yusik36.github.io/research-notes/static/og-image.png"/><meta name="twitter:image" content="https://yusik36.github.io/research-notes/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="yusik36.github.io/research-notes"/><meta property="og:url" content="https://yusik36.github.io/research-notes/Direction/2026-11-24-Simulink-RL과-HILS-검증-계획"/><meta property="twitter:url" content="https://yusik36.github.io/research-notes/Direction/2026-11-24-Simulink-RL과-HILS-검증-계획"/><link rel="icon" href="../static/icon.png"/><meta name="description" content="Simulink RL과 A→B→HILS 검증 계획 (ChatGPT 대화 후반부) Source ChatGPT 공유 링크 · 원 대화 제목 “LQR 제어 설명” (2026-11-05 시작) chatgpt.com/share/6b055cd4-5f18-83ee-a31c-f85b11270a45 대화 전반부(LQR 개념·Q/R·커플링·외란·PID 비교)는 이미 LQR과 Q-learning에 정리돼 있어 연구 방향을 다룬 후반부(내 질문 6개)만 보존함."/><meta name="generator" content="Quartz"/><link href="../index.css" rel="stylesheet" type="text/css" spa-preserve/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  padding: 2rem;
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiQzpcXEFyY2hpdmVcXOyeoeuLpOq1rOumrFxcVVNU7J247YS0X+yngOybkOyEnFxcc2l0ZVxccXVhcnR6XFxjb21wb25lbnRzXFxzdHlsZXMiLCJzb3VyY2VzIjpbIm1lcm1haWQuaW5saW5lLnNjc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFO0VBQ0E7O0FBR0Y7RUFDRTtFQUNBOztBQUdGO0VBQ0U7OztBQUtGO0VBQ0U7RUFDQTs7O0FBSUo7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTs7QUFHRjtFQUNFO0VBQ0E7O0FBSUo7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7O0FBSUY7RUFDRTtFQUNBO0VBQ0EiLCJzb3VyY2VzQ29udGVudCI6WyIuZXhwYW5kLWJ1dHRvbiB7XG4gIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgZGlzcGxheTogZmxleDtcbiAgZmxvYXQ6IHJpZ2h0O1xuICBwYWRkaW5nOiAwLjRyZW07XG4gIG1hcmdpbjogMC4zcmVtO1xuICByaWdodDogMDsgLy8gTk9URTogcmlnaHQgd2lsbCBiZSBzZXQgaW4gbWVybWFpZC5pbmxpbmUudHNcbiAgY29sb3I6IHZhcigtLWdyYXkpO1xuICBib3JkZXItY29sb3I6IHZhcigtLWRhcmspO1xuICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gIGJvcmRlcjogMXB4IHNvbGlkO1xuICBib3JkZXItcmFkaXVzOiA1cHg7XG4gIG9wYWNpdHk6IDA7XG4gIHRyYW5zaXRpb246IDAuMnM7XG5cbiAgJiA+IHN2ZyB7XG4gICAgZmlsbDogdmFyKC0tbGlnaHQpO1xuICAgIGZpbHRlcjogY29udHJhc3QoMC4zKTtcbiAgfVxuXG4gICY6aG92ZXIge1xuICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICBib3JkZXItY29sb3I6IHZhcigtLXNlY29uZGFyeSk7XG4gIH1cblxuICAmOmZvY3VzIHtcbiAgICBvdXRsaW5lOiAwO1xuICB9XG59XG5cbnByZSB7XG4gICY6aG92ZXIgPiAuZXhwYW5kLWJ1dHRvbiB7XG4gICAgb3BhY2l0eTogMTtcbiAgICB0cmFuc2l0aW9uOiAwLjJzO1xuICB9XG59XG5cbiNtZXJtYWlkLWNvbnRhaW5lciB7XG4gIHBvc2l0aW9uOiBmaXhlZDtcbiAgY29udGFpbjogbGF5b3V0O1xuICB6LWluZGV4OiA5OTk7XG4gIGxlZnQ6IDA7XG4gIHRvcDogMDtcbiAgd2lkdGg6IDEwMHZ3O1xuICBoZWlnaHQ6IDEwMHZoO1xuICBvdmVyZmxvdzogaGlkZGVuO1xuICBkaXNwbGF5OiBub25lO1xuICBiYWNrZHJvcC1maWx0ZXI6IGJsdXIoNHB4KTtcbiAgYmFja2dyb3VuZDogcmdiYSgwLCAwLCAwLCAwLjUpO1xuXG4gICYuYWN0aXZlIHtcbiAgICBkaXNwbGF5OiBpbmxpbmUtYmxvY2s7XG4gIH1cblxuICAmID4gI21lcm1haWQtc3BhY2Uge1xuICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgYmFja2dyb3VuZC1jb2xvcjogdmFyKC0tbGlnaHQpO1xuICAgIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgICBwb3NpdGlvbjogZml4ZWQ7XG4gICAgdG9wOiA1MCU7XG4gICAgbGVmdDogNTAlO1xuICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlKC01MCUsIC01MCUpO1xuICAgIGhlaWdodDogODB2aDtcbiAgICB3aWR0aDogODB2dztcbiAgICBvdmVyZmxvdzogaGlkZGVuO1xuXG4gICAgJiA+IC5tZXJtYWlkLWNvbnRlbnQge1xuICAgICAgcGFkZGluZzogMnJlbTtcbiAgICAgIHBvc2l0aW9uOiByZWxhdGl2ZTtcbiAgICAgIHRyYW5zZm9ybS1vcmlnaW46IDAgMDtcbiAgICAgIHRyYW5zaXRpb246IHRyYW5zZm9ybSAwLjFzIGVhc2U7XG4gICAgICBvdmVyZmxvdzogdmlzaWJsZTtcbiAgICAgIG1pbi1oZWlnaHQ6IDIwMHB4O1xuICAgICAgbWluLXdpZHRoOiAyMDBweDtcblxuICAgICAgcHJlIHtcbiAgICAgICAgbWFyZ2luOiAwO1xuICAgICAgICBib3JkZXI6IG5vbmU7XG4gICAgICB9XG5cbiAgICAgIHN2ZyB7XG4gICAgICAgIG1heC13aWR0aDogbm9uZTtcbiAgICAgICAgaGVpZ2h0OiBhdXRvO1xuICAgICAgfVxuICAgIH1cblxuICAgICYgPiAubWVybWFpZC1jb250cm9scyB7XG4gICAgICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gICAgICBib3R0b206IDIwcHg7XG4gICAgICByaWdodDogMjBweDtcbiAgICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgICBnYXA6IDhweDtcbiAgICAgIHBhZGRpbmc6IDhweDtcbiAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICBib3JkZXItcmFkaXVzOiA2cHg7XG4gICAgICBib3gtc2hhZG93OiAwIDJweCA0cHggcmdiYSgwLCAwLCAwLCAwLjEpO1xuICAgICAgei1pbmRleDogMjtcblxuICAgICAgLm1lcm1haWQtY29udHJvbC1idXR0b24ge1xuICAgICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICAgICAgICBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjtcbiAgICAgICAgd2lkdGg6IDMycHg7XG4gICAgICAgIGhlaWdodDogMzJweDtcbiAgICAgICAgcGFkZGluZzogMDtcbiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICAgICAgYmFja2dyb3VuZDogdmFyKC0tbGlnaHQpO1xuICAgICAgICBjb2xvcjogdmFyKC0tZGFyayk7XG4gICAgICAgIGJvcmRlci1yYWRpdXM6IDRweDtcbiAgICAgICAgY3Vyc29yOiBwb2ludGVyO1xuICAgICAgICBmb250LXNpemU6IDE2cHg7XG4gICAgICAgIGZvbnQtZmFtaWx5OiB2YXIoLS1ib2R5Rm9udCk7XG4gICAgICAgIHRyYW5zaXRpb246IGFsbCAwLjJzIGVhc2U7XG5cbiAgICAgICAgJjpob3ZlciB7XG4gICAgICAgICAgYmFja2dyb3VuZDogdmFyKC0tbGlnaHRncmF5KTtcbiAgICAgICAgfVxuXG4gICAgICAgICY6YWN0aXZlIHtcbiAgICAgICAgICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoMXB4KTtcbiAgICAgICAgfVxuXG4gICAgICAgIC8vIFN0eWxlIHRoZSByZXNldCBidXR0b24gZGlmZmVyZW50bHlcbiAgICAgICAgJjpudGgtY2hpbGQoMikge1xuICAgICAgICAgIHdpZHRoOiBhdXRvO1xuICAgICAgICAgIHBhZGRpbmc6IDAgMTJweDtcbiAgICAgICAgICBmb250LXNpemU6IDE0cHg7XG4gICAgICAgIH1cbiAgICAgIH1cbiAgICB9XG4gIH1cbn1cbiJdfQ== */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" spa-preserve/><script src="../prescript.js" type="application/javascript" spa-preserve></script><script type="application/javascript" spa-preserve>const fetchData = fetch("../static/contentIndex.json").then(data => data.json())</script></head><body data-slug="Direction/2026-11-24-Simulink-RL과-HILS-검증-계획"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="..">LabNote</a></h2><div class="spacer mobile-only"></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 1rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>검색</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="검색어를 입력하세요" placeholder="검색어를 입력하세요"/><div class="search-layout" data-preview="true"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="다크 모드"><title>다크 모드</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="라이트 모드"><title>라이트 모드</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="리더 모드"><title>리더 모드</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>{let order=[\&quot;direction\&quot;,\&quot;projects\&quot;,\&quot;knowledge\&quot;,\&quot;weekly\&quot;,\&quot;daily\&quot;],ia=order.indexOf(String(a.displayName).toLowerCase()),ib=order.indexOf(String(b.displayName).toLowerCase()),ra=a.isFolder?ia&lt;0?50:ia:100,rb=b.isFolder?ib&lt;0?50:ib:100;return ra!==rb?ra-rb:a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;})}&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-81"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>탐색기</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-81" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../Direction/">Direction</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>2026 11 24 Simulink RL과 HILS 검증 계획</a></div></nav><h1 class="article-title">2026-11-24 Simulink RL과 HILS 검증 계획</h1><p show-comma="true" class="content-meta"><time datetime="2026-11-23T15:00:00.000Z">2026년 11월 24일</time><span>71 min read</span></p><ul class="tags"><li><a href="../tags/control-theory" class="internal tag-link">control-theory</a></li><li><a href="../tags/reinforcement-learning" class="internal tag-link">reinforcement-learning</a></li></ul></div></div><article class="popover-hint"><h1 id="simulink-rl과-abhils-검증-계획-chatgpt-대화-후반부">Simulink RL과 A→B→HILS 검증 계획 (ChatGPT 대화 후반부)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#simulink-rl과-abhils-검증-계획-chatgpt-대화-후반부" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<blockquote class="callout info" data-callout="info">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Source </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>ChatGPT 공유 링크 · 원 대화 제목 “LQR 제어 설명” (2026-11-05 시작)
+<a href="https://chatgpt.com/share/6b055cd4-5f18-83ee-a31c-f85b11270a45" class="external">https://chatgpt.com/share/6b055cd4-5f18-83ee-a31c-f85b11270a45<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>
+대화 전반부(LQR 개념·Q/R·커플링·외란·PID 비교)는 이미 <a href="../Knowledge/LQR과-Q-learning" class="internal alias" data-slug="Knowledge/LQR과-Q-learning">LQR과 Q-learning</a>에 정리돼 있어 <strong>연구 방향을 다룬 후반부(내 질문 6개)만</strong> 보존함.
+손댄 것은 페이지에서 글자로만 뽑힌 수식을 LaTeX로 다시 적은 것, 표·도식을 표/코드블록으로 감싼 것, 출처 칩을 〔 〕로 붙인 것뿐.
+이 대화에서 뽑아낸 논지는 → <a href="../Research-Direction" class="internal alias" data-slug="Research-Direction">Research Direction</a></p>
+</div>
+</blockquote>
+<hr/>
+<h3 id="나">나<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#나" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>시뮬링크 강화학습 에드온에 대해서 어떻게 생각해</p>
+<h3 id="chatgpt">ChatGPT<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#chatgpt" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>나는 Simulink의 Reinforcement Learning Toolbox가 네가 지금까지 공부했던 제어이론을 강화학습과 연결해서 실험하기에 상당히 좋은 도구라고 생각해.</p>
+<p>특히 이미 MATLAB/Simulink로 USV나 AUV의 동역학 모델을 구현해 본 경험이 있다면 활용 가치가 커.</p>
+<p>다만 강화학습을 편리하게 구현할 수 있다는 것과 좋은 제어기를 만들 수 있다는 것은 별개의 문제야.</p>
+<p>이 차이를 중심으로 설명해 볼게.</p>
+<ol>
+<li>Simulink 강화학습 툴박스가 하는 일</li>
+</ol>
+<p>MathWorks의 Reinforcement Learning Toolbox는 Simulink에서 구현한 동역학 모델을 강화학습 환경으로 활용할 수 있게 해주는 도구야.</p>
+<p>현재 DQN, DDPG, PPO, SAC 등의 알고리즘을 지원하고 있어.  〔MathWorks〕</p>
+<p>예를 들어 네가 기존에 만들었던 3DOF USV 모델이 있다고 가정하자.</p>
+<p>기존에는 다음과 같은 구조였겠지.</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>목표 속도 ──→ [PI 제어기] ──┐</span></span>
+<span data-line><span>                           ├──→ [USV 동역학] ──→ 상태</span></span>
+<span data-line><span>목표 헤딩 ──→ [PD 제어기] ──┘</span></span></code></pre></figure>
+<p>강화학습을 적용하면 다음과 같이 변경할 수 있어.</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>                  ┌────────────────┐</span></span>
+<span data-line><span>                  │                │</span></span>
+<span data-line><span>                  ▼                │</span></span>
+<span data-line><span>            [상태 관측]             │</span></span>
+<span data-line><span>                  │                │</span></span>
+<span data-line><span>                  ▼                │</span></span>
+<span data-line><span>             [RL Agent]            │</span></span>
+<span data-line><span>                  │                │</span></span>
+<span data-line><span>                  ▼                │</span></span>
+<span data-line><span>             [X, N 출력]           │</span></span>
+<span data-line><span>                  │                │</span></span>
+<span data-line><span>                  ▼                │</span></span>
+<span data-line><span>            [USV 동역학] ──────────┘</span></span>
+<span data-line><span>                  │</span></span>
+<span data-line><span>                  ▼</span></span>
+<span data-line><span>              [보상 계산]</span></span>
+<span data-line><span>                  │</span></span>
+<span data-line><span>                  └────→ RL Agent</span></span></code></pre></figure>
+<p>여기서 RL Agent 블록이 기존 PID 제어기의 자리를 대신하는 것이야.</p>
+<p>학습 과정에서는 Simulink가 USV의 동역학을 계산하고, 에이전트가 반복적인 상호작용을 통해 정책을 개선해.</p>
+<p>실제로 RL Agent 블록은 관측값, 보상, 에피소드 종료 신호 등을 입력받도록 구성할 수 있어.  〔MathWorks〕</p>
+<ol start="2">
+<li>내가 생각하는 가장 큰 장점
+① 기존 동역학 모델을 그대로 활용할 수 있다는 것</li>
+</ol>
+<p>이게 가장 큰 장점이라고 생각해.</p>
+<p>네가 이미 Fossen 모델을 기반으로 3DOF USV의 운동방정식을 Simulink에 구현했다고 가정하자.</p>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.06366em;">ν</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.06366em;">ν</span><span class="mclose">)</span><span class="mord mathnormal" style="margin-right:0.06366em;">ν</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.06366em;">ν</span><span class="mclose">)</span><span class="mord mathnormal" style="margin-right:0.06366em;">ν</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span></p>
+<p>여기에 강화학습을 적용하기 위해 동역학 모델을 Python으로 다시 작성할 필요가 없어.</p>
+<p>기존 Simulink 모델에 RL Agent 블록을 연결하고 관측값, 행동, 보상함수를 정의하면 강화학습 환경을 구성할 수 있지.</p>
+<p>물론 모델에 따라 학습을 위한 초기화 및 종료 조건 등을 추가해야 해.</p>
+<p>기존 제어기와 강화학습 제어기를 동일한 플랜트에서 비교할 수 있다는 점도 상당히 유용해.</p>
+<p>② 강화학습 알고리즘을 직접 구현하지 않아도 돼</p>
+<p>예를 들어 SAC 알고리즘을 처음부터 구현하려면 신경망, 경험 재현 버퍼, 정책 업데이트 등을 처리해야 해.</p>
+<p>그런데 툴박스를 사용하면 이러한 부분을 상당 부분 자동화할 수 있어.</p>
+<p>따라서 연구자가 강화학습 알고리즘 자체보다 제어 문제와 보상함수 설계에 집중할 수 있다는 장점이 있어.</p>
+<p>③ 기존 제어이론과 결합하기 편리해</p>
+<p>나는 개인적으로 이 부분이 특히 매력적이라고 생각해.</p>
+<p>예를 들어 다음과 같은 구조를 만들 수 있어.</p>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">L</span><span class="mord mathnormal mtight" style="margin-right:0.00773em;">QR</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.00773em;">R</span><span class="mord mathnormal mtight">L</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></p>
+<p>LQR이 기본적인 안정화 제어를 수행하고, 강화학습 에이전트는 추가적인 보정 입력을 출력하도록 구성하는 거야.</p>
+<p>Simulink에서는 기존 LQR 블록을 유지한 상태에서 RL Agent의 출력을 더하는 식으로 구조를 구현할 수 있어.</p>
+<p>물론 실제 안정성은 별도로 검증해야 해.</p>
+<ol start="3">
+<li>그런데 단점도 명확해
+① 학습 시간이 오래 걸릴 수 있어</li>
+</ol>
+<p>이게 상당히 현실적인 문제야.</p>
+<p>LQR은 모델이 있다면 리카티 방정식으로 제어기를 계산하면 끝나.</p>
+<p>반면 강화학습은 수많은 시뮬레이션을 수행해야 할 수 있어.</p>
+<p>예를 들어 USV 동역학 모델이 복잡하고 각 시뮬레이션에 시간이 오래 걸린다면, 에이전트 학습에도 상당한 시간이 필요하겠지.</p>
+<p>Simulink에는 Fast Restart나 병렬 시뮬레이션을 활용하는 방법이 있지만, 그렇다고 학습 비용이 사라지는 것은 아니야.  〔MathWorks〕 〔+1〕</p>
+<p>② 보상함수 설계가 어렵다</p>
+<p>우리가 앞에서 LQR의 비용함수에 대해 이야기했지.</p>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.09618em;">J</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.2151em;vertical-align:-0.3558em;"></span><span class="mop"><span class="mop op-symbol small-op" style="margin-right:0.19445em;position:relative;top:-0.0006em;">∫</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8593em;"><span style="top:-2.3442em;margin-left:-0.1945em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span><span style="top:-3.2579em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">∞</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3558em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">T</span></span></span></span></span></span></span></span><span class="mord mathnormal">Q</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0913em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">T</span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="mord mathnormal">u</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">t</span></span></span></span></p>
+<p>강화학습에서도 비슷한 보상함수를 사용할 수 있어.</p>
+<p>예를 들어</p>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">u</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.2333em;vertical-align:-0.4192em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-2.4169em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">ψ</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4192em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9641em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></p>
+<p>라고 설정할 수 있겠지.</p>
+<p>그런데 문제는 우리가 원하는 제어 성능을 보상함수로 정확하게 표현하기가 생각보다 어렵다는 것이야.</p>
+<p>예를 들어 헤딩 오차에만 큰 페널티를 부여하면 에이전트가 과도하게 큰 Yaw 모멘트를 사용할 수도 있어.</p>
+<p>반대로 제어 입력에 너무 큰 페널티를 부여하면 목표 헤딩으로 돌아가는 데 지나치게 오랜 시간이 걸릴 수 있지.</p>
+<p>그리고 보상함수를 잘 설계했다고 해도 학습 알고리즘이 반드시 최적 정책을 찾는 것은 아니야.</p>
+<p>③ 시뮬레이터의 정확도 문제는 그대로 남아</p>
+<p>이건 네가 아까 지적했던 부분이야.</p>
+<p>Simulink에서 학습했다고 해서 실제 시스템에 대한 강건성이 자동으로 확보되는 것은 아니야.</p>
+<p>예를 들어 모델의 감쇠계수나 추진기 특성이 실제 USV와 다르면 학습한 정책의 성능이 달라질 수 있어.</p>
+<p>따라서 실제 적용을 목표로 한다면 모델 파라미터 랜덤화, 외란 조건 변화, 미학습 조건에서의 검증 등이 중요해.</p>
+<ol start="4">
+<li>네가 사용한다면 어떤 연구부터 해보는 게 좋을까?</li>
+</ol>
+<p>나는 처음부터 복잡한 AUV의 6DOF 운동제어를 강화학습으로 구현하는 것은 권하지 않아.</p>
+<p>대신 이미 구현해 본 3DOF USV를 활용해서 기존 제어기와 강화학습 제어기를 비교하는 실험부터 해보면 좋겠어.</p>
+<p>예를 들어 다음과 같이 설계할 수 있지.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>항목</th><th>설정</th></tr></thead><tbody><tr><td>플랜트</td><td>비선형 3DOF USV</td></tr><tr><td>상태</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">u</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span></span></span></span></td></tr><tr><td>제어 목표</td><td>목표 속도 및 헤딩 유지</td></tr><tr><td>제어 입력</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span></span></span></span></td></tr><tr><td>기존 제어기</td><td>Surge PI + Heading PD</td></tr><tr><td>강화학습 알고리즘</td><td>SAC 또는 TD3</td></tr><tr><td>평가 지표</td><td>추종 오차, 정착시간, 제어 입력, 외란 대응</td></tr></tbody></table></div>
+<p>SAC와 TD3는 연속 행동공간을 다루는 강화학습 알고리즘이기 때문에 연속적인 추력·모멘트 명령을 출력하는 문제에 적합한 후보야.</p>
+<p>여기서 실험을 두 단계로 나눠 보는 거야.</p>
+<p>실험 A: 학습에 사용한 조건</p>
+<p>동일한 USV 모델에서 PID와 RL 제어기를 비교해.</p>
+<p>실험 B: 학습하지 않은 조건</p>
+<p>질량, 관성모멘트, 감쇠계수, 외란의 크기 등을 변화시켜.</p>
+<p>그리고 두 제어기의 성능을 비교해 보는 거지.</p>
+<p>이렇게 하면 단순히 강화학습이 작동하는지 확인하는 것을 넘어 강화학습이 기존 제어기와 비교해 실제로 어떤 장단점을 가지는지 분석할 수 있어.</p>
+<p>여기서 중요한 건 두 제어기 모두 충분히 튜닝하고 동일한 조건에서 평가해야 한다는 점이야.</p>
+<ol start="5">
+<li>그런데 연구 도구로서는 어떨까?</li>
+</ol>
+<p>이 부분은 조금 구분해서 생각해.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>목적</th><th>내 평가</th></tr></thead><tbody><tr><td>강화학습 원리 학습</td><td>매우 적합</td></tr><tr><td>기존 Simulink 동역학과 결합</td><td>매우 적합</td></tr><tr><td>PID·LQR과 성능 비교</td><td>매우 적합</td></tr><tr><td>새로운 강화학습 알고리즘 자체 개발</td><td>경우에 따라 Python이 더 유연할 수 있음</td></tr><tr><td>실제 USV/AUV 적용</td><td>추가적인 검증과 구현 과정 필요</td></tr></tbody></table></div>
+<p>특히 Python의 PyTorch와 Gymnasium 같은 생태계는 새로운 강화학습 알고리즘을 직접 구현하거나 여러 연구 코드를 재현할 때 유연하다는 장점이 있어.</p>
+<p>반면 Simulink는 물리 시스템과 제어기를 함께 모델링하고 시험하는 작업에 편리하지.</p>
+<p>그래서 나는 다음과 같이 구분해.</p>
+<p>강화학습 알고리즘 자체를 연구한다면 Python도 적극적으로 고려하고, 강화학습을 이용한 동역학 시스템 제어를 연구한다면 Simulink가 좋은 출발점이 될 수 있어.</p>
+<ol start="6">
+<li>내가 한 가지 강조하고 싶은 것</li>
+</ol>
+<p>지금까지 네가 LQR과 강화학습에 대해 질문했던 내용을 보면, 단순히 제어기가 작동하는 것보다 왜 그 제어기를 사용해야 하는가를 중요하게 생각하고 있잖아.</p>
+<p>그 관점을 유지했으면 좋겠어.</p>
+<p>예를 들어 USV 헤딩 제어를 SAC로 구현해서 기존 PID보다 오버슈트가 조금 줄어들었다고 해보자.</p>
+<p>그 결과만으로 강화학습이 우수하다고 결론 내리기는 어려워.</p>
+<p>오히려 다음과 같은 질문이 더 중요해.</p>
+<p>“강화학습으로 얻은 제어 성능이 기존 제어기의 설계·튜닝 비용, 모델링 요구사항, 실시간 계산량, 강건성 등을 고려했을 때 실질적인 이점이 있는가?”</p>
+<p>또한 학습에 들어간 시뮬레이션 횟수와 계산 비용까지 비교한다면 더 의미 있는 결과가 될 거야.</p>
+<p>결론</p>
+<p>나는 Simulink Reinforcement Learning Toolbox를 강화학습 제어 연구를 시작하기에 좋은 도구로 평가해. 특히 이미 Simulink로 동역학 모델을 구현해 본 사람에게는 더 그래.</p>
+<p>다만 연구의 경쟁력을 결정하는 것은 툴박스가 아니라 어떤 제어 문제를 정의하고, 기존 방법과 비교했을 때 무엇을 개선했는가라고 생각해.</p>
+<p>그리고 네 경우에는 한 가지 방향이 특히 흥미로울 것 같아.</p>
+<p>기존 PID나 LQR을 완전히 대체하는 강화학습 제어기를 만드는 것과, 기존 제어기를 유지하면서 강화학습으로 그 한계를 보완하는 것 중 어떤 접근이 더 가치 있을까?</p>
+<p>이 둘은 연구 방향이 상당히 달라지고, 네가 이미 공부한 제어이론을 얼마나 활용할 수 있는지도 달라져.</p>
+<hr/>
+<h3 id="나-1">나<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#나-1" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>보편적으로 사용하는 툴이라고 볼수 있나? 그리고 또 궁금한게 아이작심 이런건 그냥 시각화 툴이야? 강화학습 학습코드는 파이썬에서 돌아가는건가?</p>
+<h3 id="chatgpt-1">ChatGPT<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#chatgpt-1" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>결론부터 말하면, Simulink Reinforcement Learning Toolbox는 충분히 보편적인 연구 도구지만, 로봇 강화학습 분야 전체의 표준이라고 보기는 어려워.</p>
+<p>그리고 Isaac Sim에 대해서는 한 가지 오해가 있어.</p>
+<p>Isaac Sim은 단순한 시각화 프로그램이 아니라 물리 시뮬레이터야. 여기에 Isaac Lab이라는 프레임워크를 결합해 강화학습을 진행하는 방식이 일반적이야.</p>
+<p>두 가지를 구분해서 설명할게.</p>
+<ol>
+<li>Simulink 강화학습 툴박스는 얼마나 보편적일까?</li>
+</ol>
+<p>MATLAB/Simulink는 제어공학에서 널리 사용되는 개발 환경이고, Reinforcement Learning Toolbox도 공식적으로 지원되는 강화학습 도구야.</p>
+<p>다만 연구 분야에 따라 선호하는 환경이 달라.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>분야</th><th>주로 고려하는 환경</th></tr></thead><tbody><tr><td>전통적인 제어공학</td><td>MATLAB / Simulink</td></tr><tr><td>동역학 기반 강화학습 제어</td><td>Simulink 또는 Python</td></tr><tr><td>로봇 강화학습</td><td>Python + Isaac Lab, MuJoCo 등</td></tr><tr><td>로봇의 보행·조작 학습</td><td>Isaac Lab 등 GPU 병렬 시뮬레이션</td></tr><tr><td>새로운 강화학습 알고리즘 연구</td><td>Python + PyTorch 등의 프레임워크</td></tr></tbody></table></div>
+<p>이것은 엄격한 사용률 순위가 아니라 각 도구의 대표적인 활용 분야를 정리한 거야.</p>
+<p>Simulink의 장점은 기존에 만들어 둔 동역학 모델을 그대로 강화학습 환경으로 활용하기 쉽다는 점이야. 반면 Python 기반 환경은 다양한 오픈소스 알고리즘과 연구 코드를 활용하기 편리하지.  〔MathWorks〕 〔+2〕</p>
+<p>따라서 강화학습을 이용한 제어기 설계가 목적이라면 Simulink도 충분히 경쟁력 있는 선택이야.</p>
+<ol start="2">
+<li>Isaac Sim은 단순히 시각화하는 프로그램일까?</li>
+</ol>
+<p>아니야. 이 부분을 정확히 이해하는 게 중요해.</p>
+<p>NVIDIA의 Isaac 생태계에는 대표적으로 두 가지가 있어.</p>
+<p>① Isaac Sim: 물리 시뮬레이터</p>
+<p>로봇과 환경의 실제 물리적 상호작용을 계산하는 프로그램이야.</p>
+<p>예를 들어 로봇이 관절에 토크를 가하면 어떻게 움직이는지, 물체와 충돌하면 어떤 일이 발생하는지, 카메라와 LiDAR에 어떤 정보가 들어오는지 등을 시뮬레이션해.</p>
+<p>즉, 단순히 움직임을 화면에 그리는 것이 아니라 로봇의 운동을 실제로 계산하는 역할을 해.</p>
+<p>② Isaac Lab: 로봇 학습 프레임워크</p>
+<p>Isaac Sim 등의 시뮬레이션 환경을 이용해 강화학습 에이전트를 학습시키도록 지원하는 프레임워크야.</p>
+<p>Python 기반으로 환경, 관측값, 행동, 보상함수를 정의하고 PPO 등의 강화학습 알고리즘을 사용할 수 있어.  〔docs.isaacsim.omniverse.nvidia.com〕 〔+2〕</p>
+<p>최근 Isaac Lab은 Isaac Sim 이외의 물리 백엔드도 지원하지만, 여기서는 가장 익숙한 Isaac Sim 기반 구성을 기준으로 설명할게.</p>
+<ol start="3">
+<li>실제 강화학습 구조를 비교해 보자</li>
+</ol>
+<p>아래 그림처럼 생각하면 이해하기 쉬워.</p>
+<p>Simulink와 Isaac의 강화학습 구조 비교
+그럼 Isaac에서 강화학습 코드는 Python으로 돌아가는 거야?</p>
+<p>응. 일반적으로 Python으로 학습 코드를 실행해.</p>
+<p>예를 들어 Isaac Lab과 PPO 알고리즘을 사용한다고 생각해 보자.</p>
+<p>전체 과정은 다음과 같아.</p>
+<p>Python에서 강화학습 환경과 에이전트를 설정해.
+에이전트가 제어 입력을 결정해.
+Isaac Sim의 물리엔진이 로봇의 운동을 계산해.
+계산된 상태와 보상이 에이전트에 전달돼.
+Python 기반 학습 라이브러리가 신경망을 업데이트해.</p>
+<p>여기서 중요한 것은 Python이 모든 물리 연산을 직접 수행하는 것은 아니라는 점이야.</p>
+<p>Python은 학습 과정과 시뮬레이션을 제어하고, 실제 물리 계산과 신경망 연산의 상당 부분은 최적화된 네이티브 코드와 GPU에서 실행돼.</p>
+<p>Isaac Lab은 RSL-RL, skrl, RL-Games, Stable-Baselines3 등의 강화학습 라이브러리와 연결할 수 있어.  〔NVIDIA Docs〕 〔+1〕</p>
+<ol start="4">
+<li>Isaac의 강점은 무엇일까?</li>
+</ol>
+<p>내가 생각하는 Isaac 생태계의 중요한 장점은 GPU를 이용해 많은 시뮬레이션 환경을 병렬로 실행할 수 있다는 점이야.</p>
+<p>예를 들어 로봇 한 대를 시뮬레이션하면서 강화학습을 한다고 생각해 보자.</p>
+<p>에이전트는 로봇이 움직이는 과정을 기다려야 하겠지.</p>
+<p>그런데 GPU를 활용해 로봇 수백 대 또는 수천 대를 병렬로 시뮬레이션하면?</p>
+<p>각 로봇이 서로 다른 경험을 동시에 수집할 수 있어.</p>
+<p>그만큼 학습에 필요한 경험 데이터를 빠르게 확보할 가능성이 커지는 거야.</p>
+<p>실제로 Isaac Lab은 대규모 병렬 환경에서의 로봇 정책 학습을 주요 목적으로 개발되었어.  〔NVIDIA Developer〕 〔+1〕</p>
+<p>여기서 재미있는 점이 있어.</p>
+<p>대규모 강화학습을 진행할 때는 오히려 시각화를 꺼놓는 경우가 많아.</p>
+<p>로봇의 운동을 화면에 그리는 데도 GPU 자원이 필요하니까.</p>
+<p>그래서 Isaac Lab에서는 화면을 표시하지 않는 Headless 모드로 학습을 진행하고, 학습 결과를 확인할 때 시각화를 사용하는 방식이 가능해.</p>
+<p>즉, Isaac Sim의 핵심 가치는 화려한 그래픽 자체가 아니라 물리 시뮬레이션, 센서 모델링, 병렬 학습 환경을 제공한다는 점이야.</p>
+<ol start="5">
+<li>그런데 네가 AUV·USV 연구를 한다면?</li>
+</ol>
+<p>여기서는 조금 다른 이야기가 나와.</p>
+<p>나는 네가 주로 동역학 기반 운동제어를 연구한다면 처음부터 Isaac Sim을 사용할 필요는 없다고 생각해.</p>
+<p>예를 들어 Fossen의 3DOF USV 모델을 생각해 보자.</p>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.06366em;">ν</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.06366em;">ν</span><span class="mclose">)</span><span class="mord mathnormal" style="margin-right:0.06366em;">ν</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.06366em;">ν</span><span class="mclose">)</span><span class="mord mathnormal" style="margin-right:0.06366em;">ν</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span></p>
+<p>이 동역학 모델은 MATLAB/Simulink에서 충분히 구현할 수 있어.</p>
+<p>여기에 강화학습 에이전트를 연결하면 별도의 3D 물리 시뮬레이터 없이도 학습할 수 있지.</p>
+<p>반면 Isaac Sim은 기본적으로 일반적인 로봇의 강체 동역학, 접촉, 센서 시뮬레이션 등에 강점이 있어.</p>
+<p>수중로봇의 부력, 부가질량, 유체감쇠, 해류 같은 해양 동역학은 별도로 구현하거나 확장 기능을 적용해야 하는 경우가 있어. Isaac Sim이 기본적으로 완성된 AUV 유체동역학 시뮬레이터는 아니라는 뜻이야.  〔NVIDIA Developer Forums〕 〔+1〕</p>
+<p>따라서 연구 목적에 따라 선택이 달라질 수 있어.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>연구 목적</th><th>우선 고려할 환경</th></tr></thead><tbody><tr><td>3DOF USV 속도·헤딩 강화학습 제어</td><td>Simulink</td></tr><tr><td>6DOF AUV 동역학 기반 제어</td><td>Simulink 또는 해양 특화 시뮬레이터</td></tr><tr><td>로봇의 접촉·조작·보행 강화학습</td><td>Isaac Lab</td></tr><tr><td>카메라·LiDAR 기반 로봇 학습</td><td>Isaac Sim + Isaac Lab</td></tr><tr><td>새로운 강화학습 알고리즘 개발</td><td>Python 기반 프레임워크</td></tr></tbody></table></div>
+<p>참고로 Gazebo에도 수중 유체력과 부력 등을 다루는 기능이 있어. ROS 2와 연계한 해양로봇 시뮬레이션을 생각한다면 함께 고려할 만해.  〔gazebosim.org〕</p>
+<ol start="6">
+<li>결론적으로 내가 추천하는 방향</li>
+</ol>
+<p>네가 지금까지 공부했던 제어이론과 Simulink 사용 경험을 고려하면, 처음에는 Simulink Reinforcement Learning Toolbox로 강화학습 제어를 구현해 보는 게 효율적일 것 같아.</p>
+<p>그 이유는 강화학습 알고리즘을 배우면서 동시에 새로운 시뮬레이터의 구조까지 익힐 필요가 없기 때문이야.</p>
+<p>하지만 장기적으로 로봇 강화학습 연구를 진행하려면 Python과 PyTorch에 익숙해지는 것도 중요해.</p>
+<p>특히 강화학습 알고리즘을 직접 수정하거나 최신 오픈소스 연구 코드를 재현하려면 Python 환경이 유연하거든.</p>
+<p>마지막으로 가장 중요한 차이를 한 문장으로 정리하면 다음과 같아.</p>
+<p>Simulink는 동역학 모델을 직접 구성하고 제어기·강화학습을 통합하기 편리한 환경이고, Isaac Sim과 Isaac Lab은 물리 시뮬레이션 및 대규모 병렬 로봇 강화학습에 강점을 가진 환경이야.</p>
+<p>참고할 공식 문서는 MathWorks Reinforcement Learning Toolbox와 NVIDIA Isaac Lab이야.</p>
+<hr/>
+<h3 id="나-2">나<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#나-2" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>로보틱스가 아니라 우리가 처음 계획했던 제어기+강화학습에서 제어기의 상당부분(모든부분이라고 해도 무방)이 시뮬링크에서 돌아가는 이동체를 제어하는 상황에서는 시뮬링크 강화학습 에드온을 이용하는것도 경쟁력이 있다? 그리고 추가적으로 나는 여기에 홀로오션 시뮬레이터를 연결해서 시각화나 환경에 대한 반응들을 연구하고있는데 이건 어떻게 생각해?</p>
+<h3 id="chatgpt-2">ChatGPT<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#chatgpt-2" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>네가 구상하는 연구 구조라면 Simulink Reinforcement Learning Toolbox는 충분히 경쟁력 있는 선택이라고 생각해. 오히려 지금까지 네가 공부하고 구현해 온 제어 시스템을 고려하면, 처음부터 Python 기반 강화학습 환경으로 옮기는 것보다 합리적일 수 있어.</p>
+<p>그리고 Simulink와 HoloOcean을 결합하는 접근도 연구적으로 의미가 있어. 특히 HoloOcean을 단순한 시각화 도구가 아니라 외부 환경과 센서 정보를 제공하는 시뮬레이터로 활용한다면 더욱 그렇지.</p>
+<p>다만 이 두 프로그램을 어떤 방식으로 결합하느냐에 따라 연구의 성격이 크게 달라져.</p>
+<ol>
+<li>Simulink에서 강화학습을 진행하는 것이 경쟁력 있을까?</li>
+</ol>
+<p>네가 하려는 연구를 내가 이해한 대로 정리하면 다음과 같아.</p>
+<p>이동체의 동역학 모델이 Simulink에 구현되어 있음.
+PID, LQR 등 기존 제어기도 Simulink에서 구현함.
+강화학습을 이용해 기존 제어기를 개선하거나 일부 제어 기능을 대체하려고 함.
+HoloOcean을 연결해 해양환경에서의 움직임과 반응을 확인하려고 함.</p>
+<p>이 조건이라면 굳이 Python으로 제어 시스템을 다시 구현할 이유가 크지 않아.</p>
+<p>MathWorks의 Reinforcement Learning Toolbox는 Simulink 모델에 RL Agent 블록을 연결하고, 관측값·행동·보상·종료 조건을 정의해 학습하도록 만들어져 있어.  〔MathWorks〕</p>
+<p>예를 들어 기존 PID 제어기에 RL을 결합한다고 생각해 보자.</p>
+<p>기본 제어기는</p>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">P</span><span class="mord mathnormal mtight" style="margin-right:0.07847em;">I</span><span class="mord mathnormal mtight" style="margin-right:0.02778em;">D</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1111em;vertical-align:-0.3061em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-symbol small-op" style="margin-right:0.19445em;position:relative;top:-0.0006em;">∫</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">e</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0833em;"><span class="mord">˙</span></span></span></span></span></span></span></span></span></span></p>
+<p>이고, 강화학습 에이전트가 보정 입력을 출력한다면</p>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">P</span><span class="mord mathnormal mtight" style="margin-right:0.07847em;">I</span><span class="mord mathnormal mtight" style="margin-right:0.02778em;">D</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.00773em;">R</span><span class="mord mathnormal mtight">L</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></p>
+<p>이라는 구조가 가능하겠지.</p>
+<p>이 과정에서 PID와 RL 모두 Simulink 안에서 구현할 수 있어.</p>
+<p>반대로 강화학습이 PID 이득을 조정하도록 만들 수도 있고.</p>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mopen">[</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace"> </span><span class="mspace"> </span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace"> </span><span class="mspace"> </span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span></p>
+<p>이런 구조에서는 제어공학을 중심으로 연구하면서 강화학습을 하나의 설계 수단으로 사용하는 것이 가능해.</p>
+<p>그리고 네가 원하는 방향도 여기에 가깝다고 이해했어.</p>
+<ol start="2">
+<li>HoloOcean과의 결합은 어떻게 생각하냐면</li>
+</ol>
+<p>나는 이 부분이 오히려 더 흥미로워.</p>
+<p>Simulink는 운동방정식을 계산하는 데 강점이 있고, HoloOcean은 해양환경과 센서 시뮬레이션에 강점이 있거든.</p>
+<p>실제로 HoloOcean에는 AUV와 Surface Vessel 모델뿐 아니라 카메라, 소나 등의 센서와 외부 시스템 연동 기능이 제공돼.  〔byu-holoocean.github.io〕 〔+1〕</p>
+<p>두 프로그램의 역할을 나누면 다음과 같이 구성할 수 있어.</p>
+<p>Simulink + HoloOcean 통합 연구 구조</p>
+<p>이렇게 역할을 구분하는 건 꽤 합리적인 시스템 아키텍처야.</p>
+<p>하지만 여기서 중요한 질문이 하나 생겨.</p>
+<p>HoloOcean을 단순히 환경을 보여주는 용도로 사용할 것인가, 아니면 실제 동역학에 영향을 미치는 환경으로 사용할 것인가?</p>
+<p>이 두 가지는 완전히 달라.</p>
+<ol start="3">
+<li>HoloOcean을 어떻게 활용하느냐가 중요해
+① 시각화 및 센서 시뮬레이션</li>
+</ol>
+<p>가장 단순한 방식이야.</p>
+<p>Simulink에서 이동체의 위치와 자세를 계산하고, 그 결과를 HoloOcean에 전달하는 거지.</p>
+<p>예를 들어</p>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">η</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0913em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord mathnormal">x</span><span class="mspace"> </span><span class="mspace"> </span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mspace"> </span><span class="mspace"> </span><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="mspace"> </span><span class="mspace"> </span><span class="mord mathnormal">ϕ</span><span class="mspace"> </span><span class="mspace"> </span><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="mspace"> </span><span class="mspace"> </span><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span><span class="mclose"><span class="mclose">]</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">T</span></span></span></span></span></span></span></span></span></span></span></p>
+<p>를 HoloOcean에 전달하면 해당 위치와 자세에 이동체를 표시하는 거야.</p>
+<p>HoloOcean은 set_physics_state 등을 통해 에이전트의 위치, 회전, 속도와 각속도를 외부에서 설정하는 기능을 제공하고 있어.  〔byu-holoocean.github.io〕</p>
+<p>이 경우 장점은 명확해.</p>
+<p>동역학과 제어기의 계산을 Simulink에서 일관되게 수행할 수 있다는 것이야.</p>
+<p>여기에 HoloOcean의 가상 카메라나 소나를 결합하면 센서 기반 제어 연구까지 확장할 수 있겠지.</p>
+<p>예를 들어 AUV의 이동은 Simulink가 계산하지만, 장애물까지의 거리는 HoloOcean의 센서 데이터로 얻는 거야.</p>
+<p>이런 구성이 가능하면 단순한 운동제어를 넘어 센서 피드백을 활용하는 제어 시스템도 연구할 수 있어.</p>
+<p>다만 이 방식만으로는 HoloOcean의 충돌이나 해류 효과가 Simulink 동역학에 자동으로 반영되지는 않아.</p>
+<p>② 외부 환경까지 동역학에 반영</p>
+<p>개인적으로 네 연구에서 더 의미가 있을 수 있는 부분이야.</p>
+<p>예를 들어 HoloOcean에서 공간적으로 변화하는 해류를 정의했다고 생각해 보자.</p>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></p>
+<p>이때 이동체가 현재 위치에서 경험하는 해류 정보를 Simulink로 전달하는 거야.</p>
+<p>Simulink에서는 그 해류를 외란이나 상대유속으로 반영해 운동방정식을 계산하지.</p>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.06366em;">ν</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.06366em;">ν</span><span class="mclose">)</span><span class="mord mathnormal" style="margin-right:0.06366em;">ν</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.06366em;">ν</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0637em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.06366em;">ν</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0637em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.03588em;">η</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight" style="margin-right:0.03588em;">v</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></p>
+<p>여기서</p>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.06366em;">ν</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0637em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.06366em;">ν</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.06366em;">ν</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0637em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></p>
+<p>는 물에 대한 상대속도야. 위 식은 개념을 보여주기 위한 형태이고, 실제로는 사용하는 동역학 표현에 맞게 코리올리 항과 외란항 등을 일관되게 구성해야 해.</p>
+<p>이렇게 구성하면 HoloOcean의 환경 정보가 실제 이동체 운동에 영향을 미칠 수 있어.</p>
+<p>그 결과 강화학습 에이전트는 외란에 의해 변화하는 상태를 관측하면서 제어 정책을 학습할 수도 있겠지.</p>
+<p>이 경우 HoloOcean은 더 이상 단순한 시각화 프로그램이 아니라 강화학습 환경의 일부가 되는 거야.</p>
+<p>다만 주의할 점이 있어.</p>
+<p>HoloOcean 2.4.0 공식 문서에서는 기본 Ocean Currents 기능이 Fossen Dynamics 제어기와 함께 작동하지 않는다고 명시하고 있어. 따라서 Fossen 기반 해양 동역학을 사용한다면 해류를 별도로 계산하거나 연동하는 방법을 검토해야 해.  〔byu-holoocean.github.io〕</p>
+<ol start="4">
+<li>그런데 두 시뮬레이터를 결합하면 중요한 문제가 생겨</li>
+</ol>
+<p>바로 어느 프로그램이 이동체의 실제 운동 상태를 결정하느냐는 거야.</p>
+<p>예를 들어 Simulink에서는</p>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6679em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">u</span><span class="mclose">)</span></span></span></span></p>
+<p>를 적분해서 다음 상태를 계산하고 있어.</p>
+<p>그런데 HoloOcean 역시 내부 물리엔진으로 이동체의 운동을 계산한다면?</p>
+<p>두 프로그램이 각각 다른 위치와 속도를 계산할 수 있어.</p>
+<p>이렇게 되면 시간이 지나면서 상태가 서로 달라질 수 있겠지.</p>
+<p>따라서 원칙적으로는 하나의 시뮬레이터를 주 동역학 계산기로 지정하는 것이 좋아.</p>
+<p>네 경우에는 다음 구성을 우선 추천해.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>역할</th><th>담당 프로그램</th></tr></thead><tbody><tr><td>동역학 모델</td><td>Simulink</td></tr><tr><td>PID/LQR 등 기존 제어기</td><td>Simulink</td></tr><tr><td>강화학습 알고리즘</td><td>MATLAB Reinforcement Learning Toolbox</td></tr><tr><td>이동체 상태 계산</td><td>Simulink</td></tr><tr><td>시각화</td><td>HoloOcean</td></tr><tr><td>환경 및 센서 정보</td><td>HoloOcean</td></tr><tr><td>외란을 운동방정식에 반영</td><td>Simulink</td></tr></tbody></table></div>
+<p>이렇게 하면 각 프로그램의 역할이 분명해져.</p>
+<p>또한 HoloOcean의 Custom Dynamics 방식은 사용자가 계산한 가속도를 전달하고 Unreal 물리엔진이 이를 적분하는 구조야. 이 모드에서는 중력·부력·감쇠 등의 기본 힘이 비활성화되지만 충돌은 유지돼.  〔byu-holoocean.github.io〕</p>
+<p>따라서 이 방식을 쓸 경우에는 Simulink와 HoloOcean이 운동을 중복 적분하지 않도록 설계해야 해.</p>
+<p>특히 충돌까지 연구하려면 어느 쪽에서 접촉을 계산하고, 그 반응이 어떻게 Simulink 동역학으로 돌아오는지 반드시 정의해야 해.</p>
+<ol start="5">
+<li>강화학습 학습에도 HoloOcean을 매번 연결해야 할까?</li>
+</ol>
+<p>여기서는 나는 조금 다른 접근을 추천하고 싶어.</p>
+<p>처음부터 강화학습의 모든 학습 과정에 HoloOcean을 연결할 필요는 없다고 생각해.</p>
+<p>왜냐하면 강화학습은 많은 시뮬레이션을 반복해야 하니까.</p>
+<p>네가 Simulink에서 동역학과 제어기를 이미 구현했다면, Simulink 안에서 학습을 진행하는 편이 효율적일 수 있어.</p>
+<p>내가 추천하는 흐름은 다음과 같아.</p>
+<p>1단계: Simulink에서 강화학습</p>
+<p>기존 제어기와 동역학 모델을 사용해 RL 정책을 학습시켜.</p>
+<p>이때 다양한 외란과 모델 파라미터 변화를 적용할 수 있어.</p>
+<p>예를 들어</p>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">U</span><span class="mopen">(</span><span class="mord">0.9</span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1.1</span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">U</span><span class="mopen">(</span><span class="mord">0.8</span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1.2</span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></p>
+<p>처럼 질량과 감쇠계수를 변화시키는 거야.</p>
+<p>그리고 학습된 정책의 성능을 확인하지.</p>
+<p>2단계: HoloOcean에서 통합 검증</p>
+<p>학습이 완료된 정책을 고정하고 HoloOcean과 연결해.</p>
+<p>그다음 이동체가 가상 해양환경에서 어떻게 작동하는지 확인하는 거지.</p>
+<p>여기서는 센서 입력, 장애물, 해류 등 실제로 구현한 환경 조건을 이용해 검증할 수 있어.</p>
+<p>3단계: 필요한 경우 HoloOcean까지 학습 환경에 포함</p>
+<p>만약 학습에 필요한 관측값이나 보상이 HoloOcean의 센서와 직접적으로 연결된다면?</p>
+<p>그때는 HoloOcean까지 포함한 통합 학습 환경을 구성할 필요가 있어.</p>
+<p>예를 들어 강화학습 에이전트가 소나 정보를 바탕으로 제어기 파라미터를 바꾸도록 학습한다면, 소나를 제공하는 HoloOcean이 학습 루프에 포함되어야겠지.</p>
+<p>반대로 해류가 단순히 수학적인 외란 모델로 표현 가능하다면 굳이 매 학습 단계마다 HoloOcean을 실행할 이유는 크지 않아.</p>
+<ol start="6">
+<li>연구 경쟁력 측면에서는 어떻게 평가할까?</li>
+</ol>
+<p>나는 네가 생각하는 연구를 다음 세 가지 측면에서 평가할 것 같아.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>평가 항목</th><th>내 판단</th></tr></thead><tbody><tr><td>Simulink 기반 기존 제어기 + RL</td><td>충분히 경쟁력 있는 연구 방법</td></tr><tr><td>HoloOcean을 이용한 시각화</td><td>개발·검증에 유용하지만 그 자체로 연구 차별성은 제한적</td></tr><tr><td>HoloOcean 환경과 Simulink 제어기의 양방향 연동</td><td>연구 목적에 따라 의미 있는 확장 가능</td></tr></tbody></table></div>
+<p>특히 마지막 부분이 중요해.</p>
+<p>단순히 MATLAB에서 계산한 이동체가 HoloOcean에서 움직이는 모습을 보여준다면 시각화 시스템을 구현한 것에 가까워.</p>
+<p>하지만 HoloOcean의 환경 정보가 실제로 제어기에 영향을 주고, 그 결과를 통해 외란 조건에 따른 제어 성능과 강건성을 분석한다면 훨씬 의미 있는 연구가 될 수 있어.</p>
+<p>물론 이때도 두 프로그램을 연결했다는 사실만으로 새로운 학문적 기여가 생기는 것은 아니야.</p>
+<p>실제 연구의 기여는 새로운 제어 전략, 검증 방법, 기존 제어기의 한계 개선 등에서 나와야겠지.</p>
+<ol start="7">
+<li>마지막으로 기술적으로 확인할 부분</li>
+</ol>
+<p>Simulink와 HoloOcean을 연결하는 데는 크게 두 가지 접근을 생각할 수 있어.</p>
+<p>Python 인터페이스</p>
+<p>HoloOcean은 Python API를 제공하고, Simulink 역시 Python 코드를 통합하는 기능을 지원해.</p>
+<p>MathWorks는 Python Code 블록이나 MATLAB System 블록 등을 이용한 Python 연동을 지원하고 있어.  〔MathWorks〕</p>
+<p>ROS 2 인터페이스</p>
+<p>HoloOcean은 공식 ROS 2 Bridge를 제공해 센서 데이터와 제어 명령을 외부 시스템과 교환할 수 있어.  〔byu-holoocean.github.io〕</p>
+<p>두 방법 모두 검토할 만하지만, 어떤 방식이 더 적합한지는 통신 주기와 데이터 규모, 현재 구현된 시스템에 따라 달라져.</p>
+<p>또한 다음 문제들을 확인해야 해.</p>
+<p>Simulink와 HoloOcean의 시뮬레이션 시간 동기화
+좌표계 및 단위 변환
+양방향 데이터 전달 지연
+학습 에피소드 초기화 및 환경 리셋
+실제 동역학에 반영되는 외란과 시각적 효과의 구분</p>
+<p>특히 좌표계는 중요해. HoloOcean은 기본적으로 전방 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>, 좌측 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span></span></span>, 위쪽 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.04398em;">z</span></span></span></span>인 좌표계를 사용하므로, 네가 Fossen 기반 NED 좌표계를 사용한다면 변환이 필요해.  〔byu-holoocean.github.io〕</p>
+<ol start="8">
+<li>최종적으로 내 평가는</li>
+</ol>
+<p>네가 계획하는 시스템은 기술적으로 충분히 타당하고, 제어공학 중심의 강화학습 연구를 수행하기에도 좋은 방향이라고 생각해.</p>
+<p>다만 나는 처음부터 모든 것을 통합하기보다는 다음과 같은 순서를 권하고 싶어.</p>
+<p>Simulink에서 제어기와 RL을 설계·학습하고, HoloOcean에서 환경과 센서 정보를 이용해 검증한 다음, 필요한 부분부터 양방향으로 연결하는 방식이야.</p>
+<p>이렇게 하면 강화학습 문제와 시뮬레이터 통합 문제를 분리해서 해결할 수 있으니까.</p>
+<p>그런데 한 가지 확인하고 싶은 게 있어.</p>
+<p>지금 HoloOcean을 연결하고 있다고 했잖아.</p>
+<p>네가 생각하는 구조가 다음 둘 중 어느 쪽에 가까워?</p>
+<p>A. Simulink가 동역학을 전부 계산</p>
+<p>Simulink에서 이동체의 운동을 계산하고 HoloOcean은 시각화, 센서, 환경 정보만 제공하는 구조.</p>
+<p>B. Simulink는 제어기만 담당</p>
+<p>HoloOcean이 실제 이동체의 동역학과 환경을 계산하고, Simulink에서는 제어 입력만 전달하는 구조.</p>
+<p>이 두 방식은 강화학습 환경을 설계하는 방법과 연구의 확장성이 상당히 달라. 특히 네가 이미 Simulink에서 어느 정도까지 구현했는지에 따라 추천하는 구조도 달라질 것 같아.</p>
+<hr/>
+<h3 id="나-3">나<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#나-3" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>단계적으로 할거긴 한데 A<span>→</span>B <span>→</span> 다음 HILES도 해보려고</p>
+<h3 id="chatgpt-3">ChatGPT<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#chatgpt-3" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>그렇다면 네가 구상하는 연구 방향이 훨씬 명확해졌어.</p>
+<p>A → B → HILS(Hardware-in-the-Loop Simulation) 순서라면 상당히 합리적인 개발 계획이라고 생각해.</p>
+<p>특히 단순히 강화학습 제어기를 구현하는 데서 끝나는 게 아니라, 모델 기반 시뮬레이션에서 출발해 실제 제어 하드웨어까지 단계적으로 검증하는 구조라는 점이 좋아.</p>
+<p>다만 각 단계에서 무엇을 검증하려는지 명확하게 구분하는 게 중요해.</p>
+<ol>
+<li>네가 계획한 연구 구조
+| 단계 | 제어기 | 동역학 | 환경·센서 | 핵심 목적 |
+|---|---|---|---|---|
+| A | Simulink | Simulink | HoloOcean | 제어 알고리즘 개발 및 기본 검증 |
+| B | Simulink | HoloOcean | HoloOcean | 외부 시뮬레이터와의 통합 검증 |
+| C: HILS | 실제 제어 하드웨어 | HoloOcean 또는 실시간 동역학 모델 | 가상 환경·센서 | 실제 하드웨어의 제어 성능 검증 |</li>
+</ol>
+<p>여기서 A와 B는 하드웨어가 개입하지 않는 모델·소프트웨어 수준의 시뮬레이션이라고 볼 수 있어.</p>
+<p>반면 HILS에서는 실제 제어 컴퓨터나 임베디드 보드가 제어 루프에 참여하게 돼.</p>
+<ol start="2">
+<li>A단계: Simulink 중심의 모델 기반 검증</li>
+</ol>
+<p>이 단계에서는 기존에 이야기했던 구조를 유지하면 돼.</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>        Simulink</span></span>
+<span data-line><span>┌────────────────────────────┐</span></span>
+<span data-line><span>│                            │</span></span>
+<span data-line><span>│  RL Agent + 기존 제어기     │</span></span>
+<span data-line><span>│           ↓                │</span></span>
+<span data-line><span>│        제어 입력           │</span></span>
+<span data-line><span>│           ↓                │</span></span>
+<span data-line><span>│      동역학 모델           │</span></span>
+<span data-line><span>│           ↓                │</span></span>
+<span data-line><span>│        상태변수            │</span></span>
+<span data-line><span>│           │                │</span></span>
+<span data-line><span>│           └──→ 제어기로 피드백</span></span>
+<span data-line><span>│                            │</span></span>
+<span data-line><span>└────────────────────────────┘</span></span>
+<span data-line><span>             │</span></span>
+<span data-line><span>             ▼</span></span>
+<span data-line><span>        HoloOcean</span></span>
+<span data-line><span>       환경 및 시각화</span></span></code></pre></figure>
+<p>이 단계의 핵심은 제어기가 제대로 작동하는지 검증하는 것이야.</p>
+<p>기존 PID와 RL 결합 제어기를 동일한 동역학 모델에서 비교할 수 있겠지.</p>
+<p>이 단계에서는 HoloOcean을 학습 루프에 반드시 포함할 필요는 없어. 학습에 필요한 물리 환경을 Simulink가 모두 제공한다면, 학습은 Simulink에서 진행하고 HoloOcean은 결과 확인에 활용하는 것이 효율적일 수 있어.</p>
+<ol start="3">
+<li>B단계: HoloOcean 중심의 통합 검증</li>
+</ol>
+<p>여기서는 동역학 계산의 주체를 바꾸는 거야.</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>        Simulink</span></span>
+<span data-line><span>┌────────────────────────────┐</span></span>
+<span data-line><span>│                            │</span></span>
+<span data-line><span>│  RL Agent + 기존 제어기     │</span></span>
+<span data-line><span>│                            │</span></span>
+<span data-line><span>└─────────────┬──────────────┘</span></span>
+<span data-line><span>              │</span></span>
+<span data-line><span>          제어 명령</span></span>
+<span data-line><span>              ▼</span></span>
+<span data-line><span>         HoloOcean</span></span>
+<span data-line><span>┌────────────────────────────┐</span></span>
+<span data-line><span>│                            │</span></span>
+<span data-line><span>│      동역학 시뮬레이션      │</span></span>
+<span data-line><span>│            +               │</span></span>
+<span data-line><span>│        해양환경            │</span></span>
+<span data-line><span>│            +               │</span></span>
+<span data-line><span>│        가상 센서           │</span></span>
+<span data-line><span>│                            │</span></span>
+<span data-line><span>└─────────────┬──────────────┘</span></span>
+<span data-line><span>              │</span></span>
+<span data-line><span>          상태·센서 정보</span></span>
+<span data-line><span>              │</span></span>
+<span data-line><span>              └──→ Simulink</span></span></code></pre></figure>
+<p>이 구조에서 Simulink는 제어 알고리즘을 담당하고 HoloOcean은 플랜트 역할을 하게 돼.</p>
+<p>그런데 한 가지 주의할 점이 있어.</p>
+<p>HoloOcean이 동역학을 계산한다고 해서 Simulink와 완전히 독립적인 물리 모델을 제공하는 것은 아니야.</p>
+<p>HoloOcean 역시 Fossen 기반 동역학 모델을 지원하고, Custom Dynamics 기능을 통해 별도의 운동방정식을 적용할 수 있어.  〔byu-holoocean.github.io〕 〔+1〕</p>
+<p>따라서 B단계에서는 다음을 구분해야 해.</p>
+<p>동일한 동역학을 다른 환경에 구현했다면 주로 통합 및 구현 일치성을 검증하는 것.
+다른 동역학 모델을 적용했다면 모델 차이에 대한 제어기의 대응 성능도 검증할 수 있는 것.</p>
+<p>이 차이를 고려하면 B단계의 실험 목적이 더 명확해질 거야.</p>
+<ol start="4">
+<li>C단계: HILS</li>
+</ol>
+<p>나는 이 부분이 네 연구 계획에서 상당히 중요하다고 생각해.</p>
+<p>HILS에서는 단순히 제어 알고리즘이 수학적으로 잘 작동하는지 확인하는 것을 넘어, 실제 제어 하드웨어에서도 요구하는 제어 주기와 성능을 만족하는지 검증할 수 있어.</p>
+<p>예를 들어 Jetson 같은 실제 제어 컴퓨터를 사용한다고 가정해 보자.</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>         실제 제어 컴퓨터</span></span>
+<span data-line><span>       (Jetson / 임베디드 PC)</span></span>
+<span data-line><span>┌─────────────────────────────┐</span></span>
+<span data-line><span>│                             │</span></span>
+<span data-line><span>│       학습된 RL 정책        │</span></span>
+<span data-line><span>│             +               │</span></span>
+<span data-line><span>│         기존 제어기         │</span></span>
+<span data-line><span>│                             │</span></span>
+<span data-line><span>└──────────────┬──────────────┘</span></span>
+<span data-line><span>               │</span></span>
+<span data-line><span>          제어 명령</span></span>
+<span data-line><span>               ▼</span></span>
+<span data-line><span>       통신 인터페이스</span></span>
+<span data-line><span>               │</span></span>
+<span data-line><span>               ▼</span></span>
+<span data-line><span>     실시간 시뮬레이션 환경</span></span>
+<span data-line><span>┌─────────────────────────────┐</span></span>
+<span data-line><span>│                             │</span></span>
+<span data-line><span>│        동역학 모델          │</span></span>
+<span data-line><span>│             +               │</span></span>
+<span data-line><span>│         환경·센서           │</span></span>
+<span data-line><span>│                             │</span></span>
+<span data-line><span>└──────────────┬──────────────┘</span></span>
+<span data-line><span>               │</span></span>
+<span data-line><span>          가상 센서 데이터</span></span>
+<span data-line><span>               │</span></span>
+<span data-line><span>               └──→ 실제 제어 컴퓨터</span></span></code></pre></figure>
+<p>여기서 중요한 것은 실제 제어 컴퓨터에 학습된 정책을 탑재한다는 것이야.</p>
+<p>강화학습 자체를 하드웨어에서 다시 수행할 필요는 없어.</p>
+<p>Simulink에서 학습을 완료한 정책을 고정하고 실제 하드웨어에서 실행하면 되지.</p>
+<p>MathWorks도 학습된 RL 정책을 Simulink Policy 블록으로 변환하고, 코드 생성 및 하드웨어 배포로 이어지는 절차를 지원해.  〔MathWorks〕</p>
+<p>다만 실제 HILS라고 부르려면 소프트웨어를 다른 컴퓨터에서 실행하는 것만으로는 부족할 수 있어. 시뮬레이터와 제어 하드웨어가 실제 시간 제약을 만족하며 폐루프로 동작해야 해.</p>
+<p>이 과정에서 검증할 수 있는 항목이 생기지.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>검증 항목</th><th>확인할 내용</th></tr></thead><tbody><tr><td>제어 주기</td><td>목표 주기 내에 제어 입력을 계산하는가?</td></tr><tr><td>연산 지연</td><td>RL 정책의 추론 시간이 얼마나 걸리는가?</td></tr><tr><td>통신 지연</td><td>센서 데이터와 제어 명령 전달에 얼마나 걸리는가?</td></tr><tr><td>실시간성</td><td>계산 지연으로 제어 주기를 놓치지 않는가?</td></tr><tr><td>통신 이상</td><td>데이터 손실이나 지연이 발생하면 어떻게 대응하는가?</td></tr><tr><td>제어 성능</td><td>소프트웨어 시뮬레이션과 비교해 응답이 얼마나 달라지는가?</td></tr></tbody></table></div>
+<p>이러한 실험은 단순한 Simulink 시뮬레이션만으로 확인하기 어려운 실제 구현상의 문제를 보여줄 수 있어.</p>
+<ol start="5">
+<li>그런데 HoloOcean과 HILS를 결합한 연구가 이미 있어</li>
+</ol>
+<p>이건 네가 꼭 확인해 봤으면 하는 논문이야.</p>
+<p>Testing and Evaluation of Underwater Vehicle Using Hardware-In-The-Loop Simulation with HoloOcean</p>
+<p>저자: Braden Meyers, Joshua G. Mangelson
+발표: 2025년 11월
+연구 대상: CougUV AUV
+주요 내용: HoloOcean과 ROS 2를 결합해 SIL/HIL 환경을 구축하고, 실제 AUV 시스템과 연동하여 검증</p>
+<p>이 연구에서는 HoloOcean에서 생성한 가상 센서 데이터를 실제 AUV의 제어 시스템에 전달하고, 제어 시스템이 계산한 제어 명령을 다시 시뮬레이터로 전달하는 구조를 사용했어.</p>
+<p>또한 시뮬레이션 결과와 실제 해상 실험 결과를 비교했지.  〔arXiv〕</p>
+<p>논문 보기 (arXiv)</p>
+<p>네가 계획한 B → HILS 전환과 직접적으로 관련된 연구야.</p>
+<p>특히 통신 구조와 가상 센서 데이터를 실제 제어기에 전달하는 방법을 참고할 수 있을 거야.</p>
+<ol start="6">
+<li>내가 추천하는 연구 진행 방식</li>
+</ol>
+<p>여기서 한 가지 제안하고 싶은 게 있어.</p>
+<p>단계를 진행할 때마다 새로운 기능을 추가하는 것보다, 이전 단계에서 얻은 결과가 다음 단계에서도 유지되는지를 확인하는 것이 중요해.</p>
+<p>예를 들어 A단계에서 RL 제어기의 성능을 확인했다고 해보자.</p>
+<p>그런데 B단계에서 제어 성능이 크게 떨어졌어.</p>
+<p>그러면 그 원인이 무엇인지 분석해야겠지.</p>
+<p>동역학 모델이 달라졌는가?
+좌표계가 잘못 변환되었는가?
+센서 데이터에 지연이 발생했는가?
+제어 주기가 달라졌는가?</p>
+<p>이러한 문제를 단계별로 분석할 수 있다는 것 자체가 A → B → HILS 구조의 장점이야.</p>
+<p>특히 나는 B단계에서 제어기와 시뮬레이터 사이의 시간 동기화를 확보하는 것을 중요하게 생각해.</p>
+<p>이 문제가 해결되지 않으면 HILS로 넘어갔을 때 제어 성능 저하의 원인을 찾기가 어려워질 수 있거든.</p>
+<p>그리고 HILS 단계에서는 학습된 정책의 추론 시간과 통신 지연이 실제 제어 성능에 미치는 영향을 분석할 수 있겠지.</p>
+<ol start="7">
+<li>연구 방향에 대한 내 평가</li>
+</ol>
+<p>나는 이 계획을 다음과 같이 구분해서 볼 것 같아.</p>
+<p>A단계는 제어 알고리즘 연구, B단계는 가상환경 통합 검증, HILS 단계는 실제 제어 시스템의 구현 가능성 검증이야.</p>
+<p>세 단계를 하나로 연결하면 단순히 강화학습 제어기를 시뮬레이션했다는 것보다 훨씬 폭넓은 검증이 가능해.</p>
+<p>다만 A → B → HILS를 완성했다고 해서 강화학습 제어기가 실제 해양환경에서도 강건하다는 사실까지 자동으로 증명되는 것은 아니야. 실제 운용 성능을 주장하려면 모델 불확실성과 외란에 대한 검증, 가능하다면 실험 데이터와의 비교가 필요해.</p>
+<p>마지막으로 한 가지가 궁금해.</p>
+<p>네가 생각하는 HILS는 실제 제어 컴퓨터(Jetson, Raspberry Pi 등)를 연결하는 수준이야?</p>
+<p>아니면 실제 추진기 제어 장치, MCU, 센서 인터페이스까지 연결해서 제어 시스템 전체를 검증하는 구조까지 생각하고 있어?</p>
+<p>이 둘은 HILS의 구성과 연구 난이도가 상당히 달라지기 때문에, 어느 수준을 목표로 하느냐가 다음 설계에서 중요할 것 같아.</p>
+<hr/>
+<h3 id="나-4">나<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#나-4" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>픽스호크와 누크, 잘하면 스피드고트까지 사용할수 있고 가능할진 모르겠지만 실험까지도 해보고싶어 이건 먼 미래의 뿌연 계획이야</p>
+<h3 id="chatgpt-4">ChatGPT<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#chatgpt-4" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>그렇다면 나는 지금 네가 생각하는 연구 방향이 제어 알고리즘 개발에서 시작해 실제 시스템 검증까지 확장하는 장기적인 연구 계획에 가깝다고 봐.</p>
+<p>특히 Pixhawk, Intel NUC, Speedgoat까지 사용할 수 있는 환경이라면 생각보다 다양한 실험을 설계할 수 있어.</p>
+<p>다만 지금 단계에서는 구체적인 하드웨어 구성을 확정하기보다 연구가 진행됨에 따라 검증 수준을 높여가는 방향이 좋겠어.</p>
+<ol>
+<li>네가 생각하는 연구의 전체 흐름</li>
+</ol>
+<p>나는 대략 다음과 같이 발전시킬 수 있다고 생각해.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>단계</th><th>연구 내용</th><th>주요 환경</th></tr></thead><tbody><tr><td>1단계</td><td>기존 제어기 + 강화학습 알고리즘 개발</td><td>Simulink</td></tr><tr><td>2단계</td><td>해양환경 및 센서 시뮬레이션 통합</td><td>Simulink + HoloOcean</td></tr><tr><td>3단계</td><td>실제 제어 컴퓨터에서 알고리즘 구동</td><td>Pixhawk + NUC</td></tr><tr><td>4단계</td><td>실시간 HILS 구축</td><td>Pixhawk + NUC + Speedgoat</td></tr><tr><td>5단계</td><td>실제 이동체를 이용한 실험</td><td>USV 또는 AUV</td></tr></tbody></table></div>
+<p>여기서 4단계의 Speedgoat은 필수 장비는 아니야. NUC와 Pixhawk만으로도 HILS를 구성할 수 있어.</p>
+<p>다만 Speedgoat을 활용할 수 있다면 실시간 시뮬레이션 측면에서 장점이 생겨.</p>
+<ol start="2">
+<li>하드웨어를 어떻게 활용하면 좋을까?</li>
+</ol>
+<p>내가 생각하는 역할 분담은 다음과 같아.</p>
+<p>① Pixhawk: 실제 제어 하드웨어</p>
+<p>Pixhawk는 이동체의 제어 컴퓨터로 사용할 수 있어.</p>
+<p>예를 들어 학습된 제어 정책을 실행하거나 하위 제어 루프를 담당할 수 있겠지.</p>
+<p>MathWorks는 PX4용 UAV Toolbox Support Package를 통해 지원되는 Pixhawk 계열 하드웨어에 Simulink 기반 알고리즘을 배포하는 기능을 제공해. 다만 정확한 기종과 펌웨어의 호환성은 확인해야 해.  〔MathWorks〕</p>
+<p>② Intel NUC: 상위 연산 컴퓨터</p>
+<p>NUC는 상대적으로 복잡한 알고리즘을 처리하는 데 활용할 수 있어.</p>
+<p>예를 들어 다음처럼 역할을 나누는 거야.</p>
+<p>NUC(RL 기반 상위 제어)
+→
+Pixhawk(하위 제어)</p>
+<p>강화학습 정책이 목표 속도나 목표 자세를 결정하고, Pixhawk가 이를 추종하도록 설계할 수도 있겠지.</p>
+<p>반대로 RL 정책까지 Pixhawk에서 실행하는 방법도 고려할 수 있어.</p>
+<p>이 경우에는 학습된 정책의 크기와 연산 시간을 검토해야 해.</p>
+<p>③ Speedgoat: 실시간 플랜트 시뮬레이션</p>
+<p>내가 특히 흥미롭게 보는 건 Speedgoat의 활용이야.</p>
+<p>Speedgoat은 Simulink Real-Time과 연동하여 실시간 동역학 모델을 실행하는 데 사용할 수 있어.  〔MathWorks〕</p>
+<p>예를 들어 다음과 같은 HILS 구조가 가능해.</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>       실제 제어 시스템</span></span>
+<span data-line><span>   ┌─────────────────────┐</span></span>
+<span data-line><span>   │        NUC          │</span></span>
+<span data-line><span>   │   RL 기반 상위 제어  │</span></span>
+<span data-line><span>   └──────────┬──────────┘</span></span>
+<span data-line><span>              │</span></span>
+<span data-line><span>              ▼</span></span>
+<span data-line><span>   ┌─────────────────────┐</span></span>
+<span data-line><span>   │      Pixhawk        │</span></span>
+<span data-line><span>   │      하위 제어       │</span></span>
+<span data-line><span>   └──────────┬──────────┘</span></span>
+<span data-line><span>              │ 제어 명령</span></span>
+<span data-line><span>              ▼</span></span>
+<span data-line><span>   ┌─────────────────────┐</span></span>
+<span data-line><span>   │      Speedgoat      │</span></span>
+<span data-line><span>   │   실시간 동역학 모델 │</span></span>
+<span data-line><span>   └──────────┬──────────┘</span></span>
+<span data-line><span>              │</span></span>
+<span data-line><span>              ├────→ 가상 센서 데이터</span></span>
+<span data-line><span>              │</span></span>
+<span data-line><span>              └────→ HoloOcean 시각화</span></span></code></pre></figure>
+<p>이 구조에서는 Speedgoat이 실제 이동체의 운동을 계산하고, 그 결과를 Pixhawk에 센서 데이터로 전달하는 거야.</p>
+<p>그러면 실제 제어 하드웨어를 사용하면서도 물리적인 이동체 없이 다양한 조건을 실험할 수 있겠지.</p>
+<p>주의할 점은 HoloOcean 자체가 Speedgoat에서 실행되는 것은 아니라는 거야. 실시간성이 중요한 동역학은 Speedgoat에서 처리하고, HoloOcean은 별도 컴퓨터에서 시각화와 필요한 환경 정보를 제공하도록 구성하는 편이 현실적이야.</p>
+<ol start="3">
+<li>나는 실제 실험까지 이어지는 게 중요하다고 생각해</li>
+</ol>
+<p>네가 이전에 지적했던 강화학습의 문제를 다시 생각해 보자.</p>
+<p>시뮬레이터에서 학습한 제어기가 실제 환경에서도 잘 작동한다고 어떻게 보장할 수 있는가?</p>
+<p>이 질문이 있었지.</p>
+<p>사실 네가 구상하는 A → B → HILS → 실제 실험 구조는 이 문제를 단계적으로 검증하는 방법이 될 수 있어.</p>
+<p>특히 세 가지 차이를 분석할 수 있다는 점이 좋아.</p>
+<p>첫 번째는 모델 차이야.</p>
+<p>Simulink에서 설계한 제어기가 HoloOcean의 동역학 모델에서도 동일하게 작동하는지 확인할 수 있어.</p>
+<p>두 번째는 구현 차이야.</p>
+<p>시뮬레이션에서 정상적으로 작동했던 제어기가 실제 Pixhawk와 NUC에서도 계산 지연이나 통신 문제 없이 작동하는지 확인할 수 있어.</p>
+<p>세 번째는 현실과의 차이야.</p>
+<p>실제 이동체 실험까지 진행한다면 시뮬레이션에서 예상했던 운동과 실제 운동이 얼마나 다른지 비교할 수 있겠지.</p>
+<p>다만 HILS는 실제 하드웨어의 동작을 검증할 수 있을 뿐, 실제 해양환경에서의 제어 성능까지 자동으로 보장하지는 않아.</p>
+<ol start="4">
+<li>다만 연구 방향에서 조심해야 할 점이 있어</li>
+</ol>
+<p>나는 지금 네 계획에서 연구의 중심을 시뮬레이터나 하드웨어 구축 자체로 옮기지 않는 것이 중요하다고 생각해.</p>
+<p>예를 들어 연구의 최종 결과가 다음과 같다고 해보자.</p>
+<p>“Simulink에서 강화학습 제어기를 구현했고, HoloOcean과 연결했으며, Pixhawk를 이용해 HILS까지 구축하였다.”</p>
+<p>이것도 시스템 통합이나 검증 플랫폼 관점에서는 의미 있는 결과야.</p>
+<p>하지만 네가 궁극적으로 제어 알고리즘을 연구하고 싶다면, 조금 다른 질문이 필요해.</p>
+<p>“기존 제어기가 특정 조건에서 갖는 한계를 강화학습을 통해 개선했고, 이를 다양한 시뮬레이션과 실제 하드웨어에서 검증하였다.”</p>
+<p>나는 두 번째 방향이 네가 지금까지 관심을 보여 온 제어공학 연구와 더 잘 연결된다고 생각해.</p>
+<p>물론 HILS 플랫폼 자체의 검증 방법을 연구 주제로 삼는 것도 충분히 가능해.</p>
+<ol start="5">
+<li>지금 단계에서 내가 추천하는 방향</li>
+</ol>
+<p>아직은 Pixhawk, NUC, Speedgoat의 역할을 확정하지 않았으면 좋겠어.</p>
+<p>우선 Simulink에서 강화학습과 기존 제어기를 결합하고, 어떤 문제를 해결할 것인지 구체화하는 게 먼저야.</p>
+<p>그다음 HoloOcean과 통합하면서 필요한 연산량, 제어 주기, 통신 구조를 파악하면 실제 하드웨어의 역할도 자연스럽게 정해질 거야.</p>
+<p>그리고 Speedgoat을 사용할 수 있다면 좋은 기회지만, 없더라도 연구 전체가 중단되지 않도록 설계하면 좋겠어.</p>
+<p>내 생각을 정리하면</p>
+<p>나는 네가 계획하는 연구에서 강화학습 제어기 자체의 성능보다, 모델 기반 제어와 강화학습을 결합했을 때 어떤 실질적인 장점이 발생하는지를 밝혀내는 것이 가장 중요하다고 생각해.</p>
+<p>그 결과를 Simulink에서 확인하고, HoloOcean으로 확장하고, HILS와 실제 실험으로 검증해 나간다면 논리적으로 연결된 연구가 될 수 있어.</p>
+<p>특히 장기적인 계획이라면 지금 모든 것을 결정할 필요는 없어.</p>
+<p>다만 한 가지는 지금부터 고민할 가치가 있어.</p>
+<p>네가 생각하는 기존 제어기 + 강화학습 구조에서 강화학습은 어떤 역할을 담당해야 할까?</p>
+<p>기존 PID/LQR의 이득을 조정하는 상위 제어기인지, 모델 오차와 외란을 보정하는 보조 제어기인지, 아니면 여러 제어 전략을 선택하는 의사결정기인지에 따라 연구의 방향이 상당히 달라질 수 있어.</p>
+<p>나는 오히려 이 문제를 먼저 정리하는 것이 앞으로 사용할 시뮬레이터나 하드웨어를 결정하는 것보다 중요하다고 봐.</p>
+<hr/>
+<h3 id="나-5">나<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#나-5" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>맞아 지금은 강화학습이론이랑 제어기설계에집중할 계획이야</p>
+<h3 id="chatgpt-5">ChatGPT<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#chatgpt-5" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>그 방향이 합리적이라고 생각해. 특히 강화학습을 공부하면서 기존 제어이론과의 연결점을 이해하는 것이 중요할 것 같아.</p>
+<p>지금까지 이야기한 내용을 바탕으로 보면, 당장은 다음 세 가지에 집중하는 게 좋겠어.</p>
+<p>강화학습 이론: MDP, 벨만 방정식, 가치함수, Q-Learning, Actor-Critic, PPO, SAC 등
+제어기 설계: PID, LQR/LQI, 상태공간 모델링, 안정성 분석, 로버스트 제어의 기초
+제어기와 강화학습의 결합: 이득 자동 조정, 잔차 제어(Residual RL), 적응형 제어 구조</p>
+<p>여기서 내가 특히 권하고 싶은 건 처음부터 강화학습이 기존 제어기보다 우수하다는 전제로 연구하지 않는 것이야.</p>
+<p>오히려 기존 제어기로 충분히 해결되는 문제와 그렇지 않은 문제를 구분하면서, 강화학습이 실제로 어떤 가치를 제공하는지 확인하는 접근이 더 의미 있어.</p>
+<p>예를 들어 기존 PI/PID 제어기로 충분히 안정적인 USV를 만들었다면, 그 제어기를 기준으로 삼아 강화학습이 어떤 조건에서 성능을 개선하는지 분석할 수 있겠지.</p>
+<p>그리고 지금 단계에서는 HoloOcean이나 HILS 구현을 서두르지 않아도 돼. 나중에 연구 결과를 검증할 수 있도록 염두에 두는 정도면 충분해.</p>
+<p>당장의 목표는 강화학습 알고리즘을 많이 구현하는 것이 아니라, 강화학습이 제어기 설계에서 어떤 문제를 해결할 수 있는지 이해하고 직접 검증하는 것으로 잡으면 좋겠어.</p>
+<p>앞으로도 강화학습 개념을 설명할 때는 네가 익숙한 USV/AUV 동역학, 상태공간 모델, PID·LQR 제어와 연결해서 설명할게.</p>
+<blockquote>
+<p>(ChatGPT 후속 제안 버튼)</p>
+</blockquote>
+<p>원하시면 다음을 도와드릴 수 있습니다.</p>
+<p>계획한 A<span>→</span>B<span>→</span>HILS 단계별 검증 방법 구체화하기
+B단계 시뮬레이션 환경 간 동역학 차이점 비교 설명 요청
+HILS 단계 실제 하드웨어 연동 핵심 고려사항 상세 안내</p></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>그래프 뷰</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-38" aria-expanded="true"><h3>목차</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-1" class="toc-content overflow"><li class="depth-0"><a href="#simulink-rl과-abhils-검증-계획-chatgpt-대화-후반부" data-for="simulink-rl과-abhils-검증-계획-chatgpt-대화-후반부">Simulink RL과 A→B→HILS 검증 계획 (ChatGPT 대화 후반부)</a></li><li class="depth-2"><a href="#나" data-for="나">나</a></li><li class="depth-2"><a href="#chatgpt" data-for="chatgpt">ChatGPT</a></li><li class="depth-2"><a href="#나-1" data-for="나-1">나</a></li><li class="depth-2"><a href="#chatgpt-1" data-for="chatgpt-1">ChatGPT</a></li><li class="depth-2"><a href="#나-2" data-for="나-2">나</a></li><li class="depth-2"><a href="#chatgpt-2" data-for="chatgpt-2">ChatGPT</a></li><li class="depth-2"><a href="#나-3" data-for="나-3">나</a></li><li class="depth-2"><a href="#chatgpt-3" data-for="chatgpt-3">ChatGPT</a></li><li class="depth-2"><a href="#나-4" data-for="나-4">나</a></li><li class="depth-2"><a href="#chatgpt-4" data-for="chatgpt-4">ChatGPT</a></li><li class="depth-2"><a href="#나-5" data-for="나-5">나</a></li><li class="depth-2"><a href="#chatgpt-5" data-for="chatgpt-5">ChatGPT</a></li><li class="overflow-end"></li></ul></div><div class="backlinks"><h3>백링크</h3><ul id="list-2" class="overflow"><li><a href="../" class="internal">Research Direction</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.5.2</a> © 2026</p><ul></ul></footer></div></div></body><script type="application/javascript">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module">function f(i,e){if(!i)return;function r(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function t(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}i?.addEventListener("click",r),window.addCleanup(()=>i?.removeEventListener("click",r)),document.addEventListener("keydown",t),window.addCleanup(()=>document.removeEventListener("keydown",t))}function y(i){for(;i.firstChild;)i.removeChild(i.firstChild)}var h=class{constructor(e,r){this.container=e;this.content=r;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),r=this.onMouseMove.bind(this),t=this.onMouseUp.bind(this),o=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",r),document.addEventListener("mouseup",t),window.addEventListener("resize",o),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",r),()=>document.removeEventListener("mouseup",t),()=>window.removeEventListener("resize",o))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let r=this.createButton("+",()=>this.zoom(.1)),t=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(t),e.appendChild(o),e.appendChild(r),this.container.appendChild(e)}createButton(e,r){let t=document.createElement("button");return t.textContent=e,t.className="mermaid-control-button",t.addEventListener("click",r),window.addCleanup(()=>t.removeEventListener("click",r)),t}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}zoom(e){let r=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),t=this.content.getBoundingClientRect(),o=t.width/2,n=t.height/2,c=r-this.scale;this.currentPan.x-=o*c,this.currentPan.y-=n*c,this.scale=r,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){this.scale=1;let e=this.content.querySelector("svg");this.currentPan={x:e.getBoundingClientRect().width/2,y:e.getBoundingClientRect().height/2},this.updateTransform()}},C=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],E;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;E||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let r=E.default,t=new WeakMap;for(let n of e)t.set(n,n.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let a=t.get(s);a&&(s.innerHTML=a)}let n=C.reduce((s,a)=>(s[a]=window.getComputedStyle(document.documentElement).getPropertyValue(a),s),{}),c=document.documentElement.getAttribute("saved-theme")==="dark";r.initialize({startOnLoad:!1,securityLevel:"loose",theme:c?"dark":"base",themeVariables:{fontFamily:n["--codeFont"],primaryColor:n["--light"],primaryTextColor:n["--darkgray"],primaryBorderColor:n["--tertiary"],lineColor:n["--darkgray"],secondaryColor:n["--secondary"],tertiaryColor:n["--tertiary"],clusterBkg:n["--light"],edgeLabelBackground:n["--highlight"]}}),await r.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let n=0;n<e.length;n++){let v=function(){let g=l.querySelector("#mermaid-space"),m=l.querySelector(".mermaid-content");if(!m)return;y(m);let w=c.querySelector("svg").cloneNode(!0);m.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new h(g,m)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},c=e[n],s=c.parentElement,a=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(a),L=a.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),f(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript"></script><script src="../postscript.js" type="module"></script></html>

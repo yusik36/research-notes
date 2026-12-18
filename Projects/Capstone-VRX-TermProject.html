@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr"><head><title>Capstone VRX TermProject</title><meta charset="utf-8"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto Sans KR:wght@400;700&amp;family=Noto Sans KR:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="LabNote"/><meta property="og:title" content="Capstone VRX TermProject"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Capstone VRX TermProject"/><meta name="twitter:description" content="캡스톤디자인 텀프로젝트 (VRX KABOAT 종합임무) 이 프로젝트가 채우는 로드맵 칸: classical hybrid compare → Research Direction 가제보 월드 haeyangnuri(3·15 해양누리공원 앞바다)에서 KABOAT 종합임무 7구간을 한 번에 연속으로 도는 과제."/><meta property="og:description" content="캡스톤디자인 텀프로젝트 (VRX KABOAT 종합임무) 이 프로젝트가 채우는 로드맵 칸: classical hybrid compare → Research Direction 가제보 월드 haeyangnuri(3·15 해양누리공원 앞바다)에서 KABOAT 종합임무 7구간을 한 번에 연속으로 도는 과제."/><meta property="og:image:alt" content="캡스톤디자인 텀프로젝트 (VRX KABOAT 종합임무) 이 프로젝트가 채우는 로드맵 칸: classical hybrid compare → Research Direction 가제보 월드 haeyangnuri(3·15 해양누리공원 앞바다)에서 KABOAT 종합임무 7구간을 한 번에 연속으로 도는 과제."/><meta property="og:image" content="https://yusik36.github.io/research-notes/static/og-image.png"/><meta property="og:image:url" content="https://yusik36.github.io/research-notes/static/og-image.png"/><meta name="twitter:image" content="https://yusik36.github.io/research-notes/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="yusik36.github.io/research-notes"/><meta property="og:url" content="https://yusik36.github.io/research-notes/Projects/Capstone-VRX-TermProject"/><meta property="twitter:url" content="https://yusik36.github.io/research-notes/Projects/Capstone-VRX-TermProject"/><link rel="icon" href="../static/icon.png"/><meta name="description" content="캡스톤디자인 텀프로젝트 (VRX KABOAT 종합임무) 이 프로젝트가 채우는 로드맵 칸: classical hybrid compare → Research Direction 가제보 월드 haeyangnuri(3·15 해양누리공원 앞바다)에서 KABOAT 종합임무 7구간을 한 번에 연속으로 도는 과제."/><meta name="generator" content="Quartz"/><link href="../index.css" rel="stylesheet" type="text/css" spa-preserve/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  padding: 2rem;
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiQzpcXEFyY2hpdmVcXOyeoeuLpOq1rOumrFxcVVNU7J247YS0X+yngOybkOyEnFxcc2l0ZVxccXVhcnR6XFxjb21wb25lbnRzXFxzdHlsZXMiLCJzb3VyY2VzIjpbIm1lcm1haWQuaW5saW5lLnNjc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFO0VBQ0E7O0FBR0Y7RUFDRTtFQUNBOztBQUdGO0VBQ0U7OztBQUtGO0VBQ0U7RUFDQTs7O0FBSUo7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTs7QUFHRjtFQUNFO0VBQ0E7O0FBSUo7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7O0FBSUY7RUFDRTtFQUNBO0VBQ0EiLCJzb3VyY2VzQ29udGVudCI6WyIuZXhwYW5kLWJ1dHRvbiB7XG4gIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgZGlzcGxheTogZmxleDtcbiAgZmxvYXQ6IHJpZ2h0O1xuICBwYWRkaW5nOiAwLjRyZW07XG4gIG1hcmdpbjogMC4zcmVtO1xuICByaWdodDogMDsgLy8gTk9URTogcmlnaHQgd2lsbCBiZSBzZXQgaW4gbWVybWFpZC5pbmxpbmUudHNcbiAgY29sb3I6IHZhcigtLWdyYXkpO1xuICBib3JkZXItY29sb3I6IHZhcigtLWRhcmspO1xuICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gIGJvcmRlcjogMXB4IHNvbGlkO1xuICBib3JkZXItcmFkaXVzOiA1cHg7XG4gIG9wYWNpdHk6IDA7XG4gIHRyYW5zaXRpb246IDAuMnM7XG5cbiAgJiA+IHN2ZyB7XG4gICAgZmlsbDogdmFyKC0tbGlnaHQpO1xuICAgIGZpbHRlcjogY29udHJhc3QoMC4zKTtcbiAgfVxuXG4gICY6aG92ZXIge1xuICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICBib3JkZXItY29sb3I6IHZhcigtLXNlY29uZGFyeSk7XG4gIH1cblxuICAmOmZvY3VzIHtcbiAgICBvdXRsaW5lOiAwO1xuICB9XG59XG5cbnByZSB7XG4gICY6aG92ZXIgPiAuZXhwYW5kLWJ1dHRvbiB7XG4gICAgb3BhY2l0eTogMTtcbiAgICB0cmFuc2l0aW9uOiAwLjJzO1xuICB9XG59XG5cbiNtZXJtYWlkLWNvbnRhaW5lciB7XG4gIHBvc2l0aW9uOiBmaXhlZDtcbiAgY29udGFpbjogbGF5b3V0O1xuICB6LWluZGV4OiA5OTk7XG4gIGxlZnQ6IDA7XG4gIHRvcDogMDtcbiAgd2lkdGg6IDEwMHZ3O1xuICBoZWlnaHQ6IDEwMHZoO1xuICBvdmVyZmxvdzogaGlkZGVuO1xuICBkaXNwbGF5OiBub25lO1xuICBiYWNrZHJvcC1maWx0ZXI6IGJsdXIoNHB4KTtcbiAgYmFja2dyb3VuZDogcmdiYSgwLCAwLCAwLCAwLjUpO1xuXG4gICYuYWN0aXZlIHtcbiAgICBkaXNwbGF5OiBpbmxpbmUtYmxvY2s7XG4gIH1cblxuICAmID4gI21lcm1haWQtc3BhY2Uge1xuICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgYmFja2dyb3VuZC1jb2xvcjogdmFyKC0tbGlnaHQpO1xuICAgIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgICBwb3NpdGlvbjogZml4ZWQ7XG4gICAgdG9wOiA1MCU7XG4gICAgbGVmdDogNTAlO1xuICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlKC01MCUsIC01MCUpO1xuICAgIGhlaWdodDogODB2aDtcbiAgICB3aWR0aDogODB2dztcbiAgICBvdmVyZmxvdzogaGlkZGVuO1xuXG4gICAgJiA+IC5tZXJtYWlkLWNvbnRlbnQge1xuICAgICAgcGFkZGluZzogMnJlbTtcbiAgICAgIHBvc2l0aW9uOiByZWxhdGl2ZTtcbiAgICAgIHRyYW5zZm9ybS1vcmlnaW46IDAgMDtcbiAgICAgIHRyYW5zaXRpb246IHRyYW5zZm9ybSAwLjFzIGVhc2U7XG4gICAgICBvdmVyZmxvdzogdmlzaWJsZTtcbiAgICAgIG1pbi1oZWlnaHQ6IDIwMHB4O1xuICAgICAgbWluLXdpZHRoOiAyMDBweDtcblxuICAgICAgcHJlIHtcbiAgICAgICAgbWFyZ2luOiAwO1xuICAgICAgICBib3JkZXI6IG5vbmU7XG4gICAgICB9XG5cbiAgICAgIHN2ZyB7XG4gICAgICAgIG1heC13aWR0aDogbm9uZTtcbiAgICAgICAgaGVpZ2h0OiBhdXRvO1xuICAgICAgfVxuICAgIH1cblxuICAgICYgPiAubWVybWFpZC1jb250cm9scyB7XG4gICAgICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gICAgICBib3R0b206IDIwcHg7XG4gICAgICByaWdodDogMjBweDtcbiAgICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgICBnYXA6IDhweDtcbiAgICAgIHBhZGRpbmc6IDhweDtcbiAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICBib3JkZXItcmFkaXVzOiA2cHg7XG4gICAgICBib3gtc2hhZG93OiAwIDJweCA0cHggcmdiYSgwLCAwLCAwLCAwLjEpO1xuICAgICAgei1pbmRleDogMjtcblxuICAgICAgLm1lcm1haWQtY29udHJvbC1idXR0b24ge1xuICAgICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICAgICAgICBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjtcbiAgICAgICAgd2lkdGg6IDMycHg7XG4gICAgICAgIGhlaWdodDogMzJweDtcbiAgICAgICAgcGFkZGluZzogMDtcbiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICAgICAgYmFja2dyb3VuZDogdmFyKC0tbGlnaHQpO1xuICAgICAgICBjb2xvcjogdmFyKC0tZGFyayk7XG4gICAgICAgIGJvcmRlci1yYWRpdXM6IDRweDtcbiAgICAgICAgY3Vyc29yOiBwb2ludGVyO1xuICAgICAgICBmb250LXNpemU6IDE2cHg7XG4gICAgICAgIGZvbnQtZmFtaWx5OiB2YXIoLS1ib2R5Rm9udCk7XG4gICAgICAgIHRyYW5zaXRpb246IGFsbCAwLjJzIGVhc2U7XG5cbiAgICAgICAgJjpob3ZlciB7XG4gICAgICAgICAgYmFja2dyb3VuZDogdmFyKC0tbGlnaHRncmF5KTtcbiAgICAgICAgfVxuXG4gICAgICAgICY6YWN0aXZlIHtcbiAgICAgICAgICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoMXB4KTtcbiAgICAgICAgfVxuXG4gICAgICAgIC8vIFN0eWxlIHRoZSByZXNldCBidXR0b24gZGlmZmVyZW50bHlcbiAgICAgICAgJjpudGgtY2hpbGQoMikge1xuICAgICAgICAgIHdpZHRoOiBhdXRvO1xuICAgICAgICAgIHBhZGRpbmc6IDAgMTJweDtcbiAgICAgICAgICBmb250LXNpemU6IDE0cHg7XG4gICAgICAgIH1cbiAgICAgIH1cbiAgICB9XG4gIH1cbn1cbiJdfQ== */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" spa-preserve/><script src="../prescript.js" type="application/javascript" spa-preserve></script><script type="application/javascript" spa-preserve>const fetchData = fetch("../static/contentIndex.json").then(data => data.json())</script></head><body data-slug="Projects/Capstone-VRX-TermProject"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="..">LabNote</a></h2><div class="spacer mobile-only"></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 1rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>검색</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="검색어를 입력하세요" placeholder="검색어를 입력하세요"/><div class="search-layout" data-preview="true"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="다크 모드"><title>다크 모드</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="라이트 모드"><title>라이트 모드</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="리더 모드"><title>리더 모드</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>{let order=[\&quot;direction\&quot;,\&quot;projects\&quot;,\&quot;knowledge\&quot;,\&quot;weekly\&quot;,\&quot;daily\&quot;],ia=order.indexOf(String(a.displayName).toLowerCase()),ib=order.indexOf(String(b.displayName).toLowerCase()),ra=a.isFolder?ia&lt;0?50:ia:100,rb=b.isFolder?ib&lt;0?50:ib:100;return ra!==rb?ra-rb:a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;})}&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-136"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>탐색기</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-136" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../Projects/">Projects</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>Capstone VRX TermProject</a></div></nav><h1 class="article-title">Capstone VRX TermProject</h1><p show-comma="true" class="content-meta"><time datetime="2026-11-24T15:00:00.000Z">2026년 11월 25일</time><span>58 min read</span></p><ul class="tags"><li><a href="../tags/vrx" class="internal tag-link">vrx</a></li><li><a href="../tags/stateflow" class="internal tag-link">stateflow</a></li><li><a href="../tags/simulink" class="internal tag-link">simulink</a></li><li><a href="../tags/usv" class="internal tag-link">usv</a></li><li><a href="../tags/reinforcement-learning" class="internal tag-link">reinforcement-learning</a></li></ul></div></div><article class="popover-hint"><h1 id="캡스톤디자인-텀프로젝트-vrx-kaboat-종합임무">캡스톤디자인 텀프로젝트 (VRX KABOAT 종합임무)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#캡스톤디자인-텀프로젝트-vrx-kaboat-종합임무" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<blockquote>
+<p>이 프로젝트가 채우는 로드맵 칸: <code>classical</code> <code>hybrid</code> <code>compare</code> → <a href="../Research-Direction" class="internal alias" data-slug="Research-Direction">Research Direction</a></p>
+</blockquote>
+<p>가제보 월드 <code>haeyangnuri</code>(3·15 해양누리공원 앞바다)에서 KABOAT 종합임무 7구간을 <strong>한 번에 연속으로</strong> 도는 과제. 혼자 진행.</p>
+<h2 id="자료-위치">자료 위치<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#자료-위치" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>원본(교수님 저장소): WSL <code>~/capstone_ws/Capstone-Design/1_2026-2학기_강의자료/60-텀프로젝트/</code>
+<ul>
+<li>Windows 사본: <code>C:\Archive\VRX\capstone_ws\Capstone-Design\...</code> (읽기만 함)</li>
+</ul>
+</li>
+<li><code>텀프로젝트_요구조건.md</code>가 기준 문서. <code>80-과제/Term-Project-명세.md</code>와 다르면 요구조건 쪽을 따름
+<ul>
+<li>명세에는 옛 배점(A45·B25·C30)과 발표 25분이 남아 있음. 요구조건은 100점 구성, 발표 10분</li>
+</ul>
+</li>
+<li>제공물: <code>TP_haeyang/</code>(월드·실행·순간이동), <code>TP_vrx_lite/</code>(인지 예제 <code>see_*.py</code>), <code>TP_manual/</code>(<code>TP_gcs.m</code>, 수동조종 모델)</li>
+<li>재활용할 주차 자료: W06 3추진기 위치제어, W08 Stateflow·로이터링, W09 VFH 회피</li>
+</ul>
+<h2 id="임무-사슬">임무 사슬<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#임무-사슬" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>#</th><th>구간</th><th>성공 조건</th></tr></thead><tbody><tr><td>1</td><td>항로추종</td><td>게이트 6쌍 순서대로 통과</td></tr><tr><td>2</td><td>위치유지 WP1 (0, 10)</td><td>반경 5 m, 0.1 m/s 이하로 5초</td></tr><tr><td>3</td><td>도킹</td><td>지정 표식 베이에 순수 옆걸음 진입·정지</td></tr><tr><td>4</td><td>탐색</td><td>빨강·초록 우현선회, 노랑 좌현선회 각 1회전</td></tr><tr><td>5</td><td>위치유지 WP2 (−20, −14)</td><td>WP1과 같음</td></tr><tr><td>6</td><td>장애물회피</td><td>무접촉. 가상경계선(동 −70<del>−30, 북 −46</del>−8) 이탈은 실격</td></tr><tr><td>7</td><td>종료 게이트</td><td>통과</td></tr></tbody></table></div>
+<h2 id="채점-요약">채점 요약<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#채점-요약" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>기본 100점 = A 구간 완수 40 + B 완주·방식 20 + C 필수 방식 14 + D GCS·실시간 플롯 16 + E 재현성·발표 10</li>
+<li>가산 최대 +50 (LLM 15, VLM 15, 음성 10, RL 10). 비교표 없으면 0점</li>
+<li>성적: 데모 35%(위 100점 환산) + 보고서 15%(설계 근거 5, 결과 해석 5, 실패 분석 5)</li>
+<li>주의할 조항
+<ul>
+<li>끊어 돌린 시행은 0점, B1 완주 8점은 연속 시행에서만</li>
+<li>파이썬에 PID·추력 계산이 있으면 C2 0점 → 파이썬은 지령만, 제어는 Simulink</li>
+<li>실시간 플롯은 주행 중에 그려야 함. 끝난 뒤 그리면 성능 1점만</li>
+<li>채점자는 <code>git clone</code> → <code>bash run_all.sh</code> → Simulink Run만 함</li>
+</ul>
+</li>
+</ul>
+<h2 id="작업-분할-원칙">작업 분할 원칙<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#작업-분할-원칙" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>전 구간이 엉성하게라도 이어지는 뼈대를 먼저 세우고, 구간을 하나씩 갈아 끼움</li>
+<li>구간 하나를 고칠 때마다 전 구간 연속 주행을 다시 돌려 깨진 게 없는지 확인함 (부분에 매몰되지 않게 하는 장치)</li>
+<li>트랙은 셋(① 주행 사슬 ② 계측·GCS ③ 가산 F)이지만 혼자이므로 ①이 항상 완주되는 상태를 유지한 채 ②·③을 사이에 끼움</li>
+<li>반복 주행 로그는 처음부터 남김 → 5회 집계표, 실패 분석 재료</li>
+</ul>
+<h2 id="단계">단계<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#단계" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>단계</th><th>할 일</th><th>완료 기준</th><th>상태</th></tr></thead><tbody><tr><td>0 인터페이스</td><td>좌표계(ENU↔NED 변환 위치 하나로), 지령 토픽, Stateflow 상태 이름, 제출 저장소 골격(<code>run_all.sh</code>·<code>stop.sh</code>·<code>setup.m</code>·<code>README.md</code>), 위치유지 제어기를 Variant Subsystem으로(PID / PID+residual)</td><td><code>run_all.sh</code> 한 줄로 월드가 뜨고 Simulink가 붙음</td><td>설계·토픽 확인·저장소 골격 완료 (11-25, WSL <code>~/tp_kaboat</code>). MissionFSM 차트 + 오프라인 전이 시험 4개 통과 (<code>scripts/test_fsm.m</code>). 차트 배치 정리 남음</td></tr><tr><td>1 뼈대</td><td>7상태 Stateflow + 알려진 좌표로 GPS WP 추종 + W06 3추진기 + 로깅</td><td>출발선 → 종료 게이트 한 번에 감</td><td><strong>완료 (11-25)</strong>: 가제보 첫 연속 주행 fail 0, 552.9 s (아래)</td></tr><tr><td>2a</td><td>항로추종·위치유지 다듬기 + 실시간 플롯 D4·D5·D7, <strong>PID 위치유지 RMS 측정</strong></td><td>연속 주행 유지 + RMS 기준 충족</td><td><strong>사실상 완료 (11-26)</strong>: GCS·접촉 집계(11-25), 카메라·라이다 게이트 통과(11-26, 아래), 위치유지 RMS 0.053 / 0.092 m</td></tr><tr><td>2b</td><td>장애물회피 (W09 VFH)</td><td>접촉 0, 최소 이격거리 기록</td><td><strong>완료 (11-26)</strong>: W09 회피기 + 점군 <code>/tp/scan</code> + 통로마다 경유점 4 곳 + 경계 보호. 전 구간 fail 0·접촉 0·571.5 s, Avoid 최소 이격 1.85 m. 경유점 2 곳으로 줄이면 국소 최소로 실패</td></tr><tr><td>2c</td><td>탐색 3색 선회 (W08 로이터링)</td><td>방향 맞게 3회전</td><td><strong>완료 (11-30)</strong>: 부표를 카메라 한가운데 둔 옆걸음 선회 + <code>/tp/buoys</code> 색 인지. 전 구간 fail 0·접촉 0·668.2 s, 선회 중 인지 100 %, 선수-부표 오차 0.2°</td></tr><tr><td>2d</td><td>도킹: 표식 인지 → 베이 선택 → 옆걸음 + D6</td><td>B3 문턱 3개 충족</td><td><strong>완료 (11-30)</strong>: OpenCV 모양 비교로 표식 인지, 세 베이 모두 맞게 고름. 옆걸음 자세오차 최대 1.94°, |u| 0.076. 전 구간 fail 0·접촉 0·657.0 s</td></tr><tr><td>3 GCS</td><td><code>TP_gcs.m</code> 수정, 모드 표시(D3)</td><td>2단계 사이에 끼워 넣음</td><td><strong>완료</strong>: 11-25 상태판·D4~D7, 11-30 탐색 본 색·선회 방향·돈 각, 도킹 지정 표식·표 수 추가</td></tr><tr><td>F1</td><td>LLM 임무 지시 (12-02 F4보다 먼저 하기로 함: +15)</td><td>비교표 + 프롬프트–출력 로그, 본 임무 완주 유지</td><td><strong>완료 (12-02)</strong>: 로컬 Ollama qwen2.5:7b. 출발 전 <code>mission_order.txt</code> + GCS LLM 띠(기본 꺼짐). 시험 세트 B 정확도 규칙 50 / LLM v1 69 / v2 78 %. 가제보 주행 중 지시로 베이 1 진입(415.0 s), 채점 조건 회귀 fail 0·422.4 s</td></tr><tr><td>F2</td><td>VLM 도킹 표식·부표 판정 (OpenCV와 비교)</td><td>비교표 + 본 임무 완주 유지</td><td><strong>완료 (12-02)</strong>: 로컬 Ollama qwen2.5vl:7b. GCS [VLM] 버튼(기본 꺼짐). 판 분류 OpenCV = VLM 100 %. 가제보 버튼 켬 주행 베이 2 정답·fail 0·423.4 s (아래)</td></tr><tr><td>F3</td><td>음성 지령 (정지·재개·표식 변경)</td><td>비교표 + 본 임무 완주 유지</td><td><strong>완료 (12-02)</strong>: faster-whisper small + LLM 해석. GCS [음성]·[말하기] 버튼(기본 꺼짐), “중단”은 제자리 유지. 가제보 정지·재개·파랑 네모 → 베이 1·fail 0·420.4 s (아래)</td></tr><tr><td>F4</td><td>residual RL 학습·비교 (아래)</td><td>본 임무 완주를 깨지 않음</td><td><strong>완료 (12-09)</strong>: 위치유지 PID + TD3 보정력, Hold 구간 기본 켬·GCS [RL] 버튼. 가제보 기본 월드 PID와 같음(0.04 m), 외란 월드 RMS 0.144·0.171 → 0.136·0.125 m. 전 구간 fail 0·423.0 s. 추진기 지연으로 인한 진동은 상한 60 N + 감시로 막음 (아래)</td></tr><tr><td>4 마무리</td><td>5회 반복, 실패 분석, 녹화, 다른 계정 <code>git clone</code> 재현, 보고서·발표</td><td></td><td><strong>진행 중</strong>: 12-09 5회 반복 5/5 fail 0·평균 417.1 s, clone 재현 fail 0·421.4 s (아래). 12-11 발표자료 초안·Simulink 캡처(<code>9bf4a6e</code>). 남은 것 녹화, D4·D5 RMS, 보고서</td></tr></tbody></table></div>
+<h2 id="stateflow-상태-설계-2026-11-25-결정">Stateflow 상태 설계 (2026-11-25 결정)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#stateflow-상태-설계-2026-11-25-결정" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>출발점: <code>텀프로젝트_계획.md</code> 5-1절 교수님 초안(평면 8~10상태)과 W08 차트 관례(Classic, <code>en:</code>에서 <code>mode</code>, 전이 조건 <code>> 0.5</code>, 0.05 s)</li>
+<li>결정
+<ul>
+<li><strong>2단 계층</strong>: 바깥 상자 7개 = 임무 구간, 안쪽 = 세부 동작. 출력은 <code>seg</code>(구간, GCS·C1 로그용)와 <code>mode</code>(동작, 유도 선택용)</li>
+<li><strong>상태마다 타임아웃</strong>: 넘기면 실패로 기록하고 다음 구간으로 넘어감. B1은 잃어도 뒤 구간 A 점수는 지킴
+<ul>
+<li>구현하면서 수정 (11-25): 타임아웃은 <strong>구간(바깥 상자) 단위</strong>로 검. Dock 안쪽 여섯 상태 중 어디서 막히든 Dock 전체 타임아웃으로 Search로 넘어감. 탐색만 부표마다 검. 어디서 멈췄는지는 <code>mode</code> 로그로 보임</li>
+<li>fail 비트: GateRun 1, HoldWP1 2, Dock 4, Search 8, HoldWP2 16, Avoid 32</li>
+</ul>
+</li>
+<li><strong>도킹 옆걸음 때 선수는 서쪽</strong>: 탐색 부표가 모두 서쪽이라 빠져나오자마자 출발</li>
+</ul>
+</li>
+<li>초안에서 바꾼 것
+<ul>
+<li>탐색을 3색 모두 돌게 함 (A5·B2). 하위에 <code>k = 1..3</code> 반복</li>
+<li>도킹에 <code>DockSelect</code>(베이 결정), <code>DockHold</code>(베이 안 정지) 추가. WP1(0, 10)이 도크 입구에서 12.5 m 남쪽이고 북향이라 WP1에서 표식 셋이 보임</li>
+<li>전이 조건은 채점 문턱보다 빡빡하게 (예: <code>hold_ok</code>는 3 m, 0.08 m/s, 6초 / 채점 5 m, 0.1 m/s, 5초)</li>
+</ul>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>seg</th><th>바깥 상자</th><th>mode</th><th>안쪽 상자</th><th>하는 일</th><th>나가는 조건</th></tr></thead><tbody><tr><td>0</td><td><code>Init</code></td><td>0</td><td></td><td>항법값 유효 확인(첫 메시지 0 버스 가드)</td><td><code>nav_ok</code></td></tr><tr><td>1</td><td><code>GateRun</code></td><td>1</td><td><code>GateFollow</code></td><td>게이트 6쌍 중심 LOS 추종</td><td>6번 게이트 통과(북 > 1.5)</td></tr><tr><td>2</td><td><code>HoldWP1</code></td><td>2</td><td><code>Hold</code></td><td>(0, 10) 위치유지, RL 슬롯</td><td><code>hold_ok</code></td></tr><tr><td>3</td><td><code>Dock</code></td><td>3</td><td><code>DockSelect</code></td><td>표식 보고 베이 결정</td><td>같은 베이 N 프레임 연속</td></tr><tr><td></td><td></td><td>4</td><td><code>DockApproach</code></td><td>베이 남쪽 접근점으로</td><td>거리 &lt; <code>R_dock</code></td></tr><tr><td></td><td></td><td>5</td><td><code>DockAlign</code></td><td>선수를 서쪽으로</td><td>자세오차 &lt; 5°, |u| &lt; 0.20</td></tr><tr><td></td><td></td><td>6</td><td><code>DockCrab</code></td><td>순수 옆걸음으로 베이 안까지</td><td>북 ≈ 26</td></tr><tr><td></td><td></td><td>7</td><td><code>DockHold</code></td><td>베이 안 정지</td><td>정지 N초</td></tr><tr><td></td><td></td><td>8</td><td><code>DockExit</code></td><td>옆걸음으로 남쪽으로 빠짐</td><td>북 &lt; 20</td></tr><tr><td>4</td><td><code>Search</code></td><td>9</td><td><code>SearchGo(k)</code></td><td>k번째 부표 궤도 진입점으로</td><td>궤도 진입</td></tr><tr><td></td><td></td><td>10</td><td><code>SearchOrbit(k)</code></td><td>반경 5 m 선회, 빨강·초록 시계 / 노랑 반시계</td><td>누적 360°, k &lt; 3이면 다음 k</td></tr><tr><td>5</td><td><code>HoldWP2</code></td><td>11</td><td><code>Hold</code></td><td>(−20, −14) 위치유지, RL 슬롯</td><td><code>hold_ok</code></td></tr><tr><td>6</td><td><code>Avoid</code></td><td>12</td><td><code>Avoid</code></td><td>LOS로 종료 게이트, 장애물이 있으면 VFH 지령(W09 <code>oa_flag</code>)</td><td>동 &lt; −70</td></tr><tr><td>7</td><td><code>Finish</code></td><td>13</td><td><code>Finish</code></td><td>추력 0, 계측 종료</td><td></td></tr></tbody></table></div>
+<ul>
+<li>탐색 순서: 빨강(−31, 28) → 초록(−57, 23) → 노랑(−42, 7) → WP2. 도크에서 출발하는 동선 기준</li>
+<li>RL residual은 <code>mode</code> 2·11에서만 켬</li>
+<li><code>DockSelect</code>는 WP1이 아니라 관측점 (0, 14) 근처로 다가가서 결정. 요구조건 7-2절 실측상 표식 모양 판정은 17 m에서 흔들리고 12 m 안에서 안정. 라이다로 도크 방향을 먼저 잡고 그쪽만 봄</li>
+</ul>
+<h2 id="신호-정의-2026-11-25">신호 정의 (2026-11-25)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#신호-정의-2026-11-25" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<pre><code>[가제보·ROS]  GPS · IMU · 오도메트리 · 카메라 · 라이다
+      │
+[파이썬 인지]  /vfh/command · /vfh/oa_flag (W09 그대로) · /tp/placards (새로)
+      │
+[Simulink]
+  Nav ──► MissionMonitor ──► MissionFSM ──► Guidance ──► Control ──► Alloc ──► 추력 3개
+          (판정 플래그)       (Stateflow)    (목표 선택)   (PID / +RL)   (W06)
+</code></pre>
+<ul>
+<li>차트는 판단만 함. 지령 선택은 차트 밖 Guidance (W08 실습 E의 <code>ModeSwitch</code>와 같은 이유)</li>
+<li>차트 입력은 전부 플래그나 숫자. 거리·타이머 계산은 <code>MissionMonitor</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>이름</th><th>입/출력</th><th>값</th><th>만드는 곳 / 쓰는 곳</th></tr></thead><tbody><tr><td><code>nav_ok</code></td><td>입력</td><td>0/1</td><td>Nav. 첫 GPS 수신 뒤 1 (568 m 튐 가드)</td></tr><tr><td><code>gate_cnt</code></td><td>입력</td><td>0~6</td><td>Monitor. 게이트선을 순서대로 넘은 수</td></tr><tr><td><code>at_pt</code></td><td>입력</td><td>0/1</td><td>Monitor. 현재 목표점까지 거리 &lt; <code>R_pt</code></td></tr><tr><td><code>hold_ok</code></td><td>입력</td><td>0/1</td><td>Monitor. 반경·속력 조건이 <code>T_hold</code>초 연속</td></tr><tr><td><code>align_ok</code></td><td>입력</td><td>0/1</td><td>Monitor. 자세오차 &lt; 5°, |u| &lt; 0.20</td></tr><tr><td><code>bay_id</code></td><td>입력</td><td>0~3</td><td>Monitor <code>BayMatch</code>. 지정 표식과 맞는 베이 (0 = 모름)</td></tr><tr><td><code>bay_conf</code></td><td>입력</td><td>정수</td><td>Monitor. 같은 <code>bay_id</code> 연속 횟수</td></tr><tr><td><code>orbit_deg</code></td><td>입력</td><td>deg</td><td>Monitor. 현재 부표 중심 누적 선회각</td></tr><tr><td><code>fin_cross</code></td><td>입력</td><td>0/1</td><td>Monitor. 종료선(동 −70) 통과</td></tr><tr><td><code>seg</code></td><td>출력</td><td>0~7</td><td>바깥 상자 → GCS(D3), C1 로그</td></tr><tr><td><code>mode</code></td><td>출력</td><td>0~13</td><td>안쪽 상자 → Guidance, Control Variant, Monitor</td></tr><tr><td><code>k</code></td><td>출력</td><td>1~3</td><td>탐색 부표 번호 → 목표점, 선회 방향</td></tr><tr><td><code>bay</code></td><td>출력</td><td>1~3</td><td>결정한 베이(래치) → 접근·옆걸음 목표점</td></tr><tr><td><code>fail</code></td><td>출력</td><td>비트마스크</td><td>타임아웃으로 넘어간 구간 → 로그, GCS</td></tr></tbody></table></div>
+<ul>
+<li>출력이 Monitor·Guidance로 돌아오는 길에 단위지연(W08 <code>ModeDly</code>)으로 대수 루프 끊음</li>
+<li>타임아웃은 <code>after(T_xx, sec)</code>, 넘어갈 때 <code>fail</code> 비트 세움</li>
+</ul>
+<p>ROS 토픽</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>방향</th><th>토픽</th><th>형식</th><th>비고</th></tr></thead><tbody><tr><td>가제보 → Simulink</td><td>GPS <code>.../gps/fix</code>, IMU, 오도메트리</td><td>NavSatFix 등</td><td>이름은 0단계에서 <code>ros2 topic list</code>로 확정</td></tr><tr><td>파이썬 → Simulink</td><td><code>/vfh/command</code>, <code>/vfh/oa_flag</code></td><td>Twist, Bool</td><td>W09 그대로, <code>oa_timeout</code> 0.5 s</td></tr><tr><td>파이썬 → Simulink</td><td><code>/tp/placards</code></td><td>Float64MultiArray</td><td>[색, 모양, 방위] × 3, 서쪽부터</td></tr><tr><td>Simulink → 가제보</td><td><code>/wamv/thrusters/{left,right,bow}/thrust</code></td><td>Float64</td><td>C3</td></tr></tbody></table></div>
+<p>실측으로 확정한 토픽 (2026-11-25, <code>run_haeyang.sh lite gui</code>, <code>ROS_DOMAIN_ID=7</code>, <code>GZ_PARTITION=hy1</code>)</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>용도</th><th>토픽</th><th>형식</th><th>확인한 것</th></tr></thead><tbody><tr><td>GPS</td><td><code>/wamv/sensors/gps/gps/fix</code></td><td>NavSatFix</td><td>35.18591 N, 128.56654 E → 원점 기준 동 −4.5, 북 −33.6 (안테나가 선체 뒤 0.85 m라 오도메트리와 맞음)</td></tr><tr><td>IMU</td><td><code>/wamv/sensors/imu/imu/data</code></td><td>Imu</td><td>출발 시 yaw ≈ 90.2° (ENU, 북향)</td></tr><tr><td>오도메트리</td><td><code>/wamv/sensors/position/ground_truth_odometry</code></td><td>Odometry</td><td><code>frame_id</code> <code>map</code>, <code>child_frame_id</code> <code>wamv/base_link</code>. 위치가 요구조건 문서 ENU 좌표와 그대로 같음. twist가 선체 좌표인지는 움직여서 확인 필요</td></tr><tr><td>카메라</td><td><code>/wamv/sensors/cameras/front_camera_sensor/image_raw</code></td><td>Image</td><td></td></tr><tr><td>라이다</td><td><code>/wamv/sensors/lidars/lidar_wamv_sensor/points</code> · <code>/scan</code></td><td>PointCloud2 · LaserScan</td><td></td></tr><tr><td>추진기</td><td><code>/wamv/thrusters/{left,right,bow}/thrust</code></td><td>Float64</td><td><code>.../pos</code>(각도)도 있음</td></tr><tr><td>접촉</td><td><code>/vrx/contacts</code></td><td>Contacts</td><td>접촉 횟수 집계용</td></tr><tr><td>바람</td><td><code>/vrx/debug/wind/{speed,direction}</code></td><td>Float32</td><td>토픽은 있으나 15초 동안 메시지 0. 바람은 실제로 꺼져 있음</td></tr></tbody></table></div>
+<ul>
+<li>
+<p><strong>풀기 전에도 배가 서쪽으로 흘러감</strong>: 시뮬레이션 시각 246 → 278 s 동안 동 −4.47 → −5.06 m (약 1.8 cm/s). 띄운 지 4분여 만에 출발점(동 0)에서 5 m 밀려나 있었음</p>
+<ul>
+<li>1번 게이트(중심 동 0, 북 −26, 좌우 여유 3.27 m)가 출발점에서 6 m 앞이라, 오래 기다렸다 출발하면 첫 게이트부터 빠듯함 → <code>GateFollow</code> 앞에 정렬점을 두거나 띄운 뒤 바로 출발</li>
+<li>작지만 꾸준한 외란(파랑 표류)이 기본 월드에도 있다는 뜻. residual RL 비교의 기본 조건 해석에 씀</li>
+</ul>
+</li>
+<li>
+<p>파이썬은 본 것만 냄. 베이 매칭은 Simulink <code>BayMatch</code> (요구조건 3-3절: 베이 선택은 Stateflow 몫, C2 위험 제거)</p>
+</li>
+</ul>
+<p>좌표 규칙</p>
+<ul>
+<li><code>setup.m</code> 임무 지점표는 요구조건 문서와 같은 ENU로 적고, <code>setup.m</code>에서 한 번만 NED로 변환. 모델 안은 전부 NED (<code>x_n</code> 북, <code>y_n</code> 동), ψ_NED = ssa(π/2 − ψ_ENU)</li>
+</ul>
+<p>타임아웃 초기값 (1단계 실측 후 조정)</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>상태</th><th>초기값</th><th>상태</th><th>초기값</th></tr></thead><tbody><tr><td><code>Init</code></td><td>30 s</td><td><code>DockHold</code></td><td>20 s</td></tr><tr><td><code>GateFollow</code></td><td>60 s</td><td><code>DockExit</code></td><td>60 s</td></tr><tr><td><code>Hold</code> (WP1·WP2)</td><td>60 s</td><td><code>SearchGo(k)</code></td><td>60 s</td></tr><tr><td><code>DockSelect</code></td><td>30 s</td><td><code>SearchOrbit(k)</code></td><td>90 s</td></tr><tr><td><code>DockApproach</code></td><td>60 s</td><td><code>Avoid</code></td><td>180 s</td></tr><tr><td><code>DockAlign</code></td><td>30 s</td><td></td><td></td></tr><tr><td><code>DockCrab</code></td><td>60 s</td><td></td><td></td></tr></tbody></table></div>
+<ul>
+<li>전부 타임아웃이면 합 약 1100 s로 제한 900 s 초과. 안전장치로만 보고 실측 시간에 여유 붙여 다시 잡음</li>
+<li>수동 주행 기록 395.5 s. B4 2점(450 s) 기준은 빠듯함</li>
+</ul>
+<h2 id="1a-nav-검증-2026-11-25">1a Nav 검증 (2026-11-25)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1a-nav-검증-2026-11-25" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><strong>MATLAB은 R2024b로 진행.</strong> R2025b는 내장 Fast DDS 2.14라 WSL Humble(2.6)과 탐색이 안 되고, 교수님 모델도 R2024b 저장이라 R2025b에서 저장한 <code>.slx</code>는 채점 환경에서 안 열림</li>
+<li>Nav는 교수님 TP_manual <code>Navigation</code>을 옮김: 위치는 GPS(안테나 0.85 m 보정), 선수각·속도는 오도메트리</li>
+<li>추력 패턴(직진 → 한쪽 추력 선회 → 선수추진기만)으로 60 s 주행, 오도메트리 참값 위치를 미분한 값과 비교</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>항목</th><th>결과</th></tr></thead><tbody><tr><td>u RMS 차</td><td>0.038 m/s (최대 |u| 1.12)</td></tr><tr><td>v RMS 차</td><td>0.015 m/s, 상관 0.99</td></tr><tr><td>r RMS 차</td><td>0.36 deg/s, 상관 0.99</td></tr><tr><td>GPS 위치 RMS 오차</td><td>0.122 m</td></tr></tbody></table></div>
+<ul>
+<li>결론: 오도메트리 twist는 <strong>선체 FLU 좌표</strong>. u = bx, v = −by, r = −wz 변환이 맞음</li>
+<li>추진기는 명령이 끊기면 마지막 값을 유지함 (교수님 코드 주석과 run_all 시험 둘 다 확인) → 모델 StopFcn <code>tp_stop</code>이 추력 0을 보냄</li>
+<li>덤으로 확인한 것: 띄운 직후 배가 이미 동 −1.74로 밀려 있었고, 그대로 직진하자 15 s에 2번 게이트 초록 부표(동 −1.9, 북 −20.5) 근처 북 −22.1에서 멈춤 → <strong>출발 정렬이 실제로 필요함</strong> (GateFollow 앞 정렬점)</li>
+</ul>
+<h2 id="1b-control-검증-2026-11-25">1b Control 검증 (2026-11-25)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1b-control-검증-2026-11-25" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>교수님 W06_8_ned 전략을 그대로 옮김: 위치 P(Kp_ned 0.4, 크기 0.6 m/s 제한) → NED 속도 PI(300/100, 역계산 Kb 1/3) → 선체로 회전 → 선수각 P-D(400/200) → 3추진기 배분</li>
+<li><strong>안쪽 루프 하나로 모든 mode 처리</strong>: 위치 mode(유지·도킹)는 위치 P가 속도 지령을 내고, 추종 mode(게이트·선회·회피)는 Guidance가 (U cos χ, U sin χ)를 바로 줌. 입력은 <code>x_ref y_ref xd_ff yd_ff psi_ref pos_mode</code></li>
+<li>출발선 남쪽 빈 물에서 170 s 단계 시험 (<code>build_ctrl_test</code>, <code>check_ctrl</code>)</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>단계</th><th>위치 RMS</th><th>헤딩 RMS</th><th>속도 RMS</th><th>포화</th></tr></thead><tbody><tr><td>유지 (0, −32)</td><td>0.026 m</td><td>0.02°</td><td></td><td>0 %</td></tr><tr><td>5 m 후진</td><td>0.054 m</td><td>0.05°</td><td></td><td>0 %</td></tr><tr><td>4 m 옆걸음</td><td>0.034 m</td><td>0.03°</td><td>v 0.170 m/s</td><td>0 %</td></tr><tr><td>제자리 90° 회전</td><td>0.054 m</td><td>0.01°</td><td></td><td>0 %</td></tr><tr><td>속도 추종 남 0.8 m/s</td><td></td><td>0.18°</td><td>u 0.033 m/s</td><td>0 %</td></tr><tr><td>유지 (−4, −50)</td><td>0.036 m</td><td>0.04°</td><td></td><td>0 %</td></tr></tbody></table></div>
+<ul>
+<li>옆걸음 동안 최대 자세오차 1.12°, 최대 |u| 0.012 m/s, 최대 |v| 0.572 m/s → B3 문턱(5°, 0.25 m/s, |v| > 0.3) 모두 여유 있게 만족</li>
+<li>남은 것 둘
+<ul>
+<li>옆걸음 v RMS 0.170 m/s가 D6 기준 0.15를 넘음. v_cmd가 0 → 0.6으로 계단처럼 튀고 v가 3~4 s 늦게 따라가서임 → 도킹 Guidance에서 v_cmd를 램프로 올릴 것</li>
+<li>0.8 m/s 추종에서 위치 유지로 바꾸자 목표를 1.6 m 지나쳤다 돌아옴 → 정지점 앞에서 미리 감속</li>
+</ul>
+</li>
+</ul>
+<h2 id="1단계-뼈대-완료-첫-전-구간-연속-주행-2026-11-25">1단계 뼈대 완료: 첫 전 구간 연속 주행 (2026-11-25)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1단계-뼈대-완료-첫-전-구간-연속-주행-2026-11-25" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>구조: <code>[Navigation | MotionModel] → MissionMonitor → MissionFSM → Guidance → Control → [Thrusters | MotionModel]</code>, 모델은 <code>build_mission('offline'|'vrx')</code> 하나로 생성</li>
+<li>가져온 것: LOS(W08 WpManager), 벡터필드 선회(W08 LoiterVF), 접안 단계(W08 BerthRef), 운동모델(TP_manual)</li>
+<li>새로 쓴 것: <code>tp_guidance.m</code>(mode별 지령, 감속 goto, 옆걸음 기준점 램프), <code>tp_monitor.m</code>(판정 플래그, 선회 출구 조건), <code>check_mission.m</code>(선체 사각형으로 장애물 이격 근사)</li>
+<li>1단계 임시값: 베이 고정(가운데), 장애물 구간은 정해 둔 지그재그 경로(통로 중심 북 −16.8, 남 −37.2를 지나 열 사이에서 꺾음)</li>
+<li>오프라인 첫 주행에서 고친 충돌 셋
+<ul>
+<li>WP1·WP2 부표 한가운데에서 유지 → 유지점을 부표 옆 3 m(WP1), 4 m(WP2)로. 판정 반경 0.9 m라 채점 5 m 안</li>
+<li>노랑을 돌고 WP2로 직진하며 부표 가로지름 → 360° 넘긴 뒤 다음 목표 쪽으로 나갈 수 있는 자리까지 더 돎</li>
+<li>도크에서 빨강으로 가며 서쪽 벽 모서리 스침 → 경유점 (−16, 19)</li>
+<li>WP2에서 제자리 회전 때 선체 끝(반지름 2.74 m)이 부표에 0.14 m까지 붙음 → 4 m로 뗌</li>
+</ul>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>구간</th><th>가제보 1회 [s]</th><th>최소 이격 [m]</th></tr></thead><tbody><tr><td>GateRun</td><td>45.4</td><td>1.77</td></tr><tr><td>HoldWP1</td><td>18.4</td><td>1.23</td></tr><tr><td>Dock</td><td>64.2</td><td>0.84</td></tr><tr><td>Search</td><td>228.2</td><td>1.53</td></tr><tr><td>HoldWP2</td><td>41.4</td><td>1.05</td></tr><tr><td>Avoid</td><td>155.2</td><td>1.73</td></tr><tr><td><strong>합계</strong></td><td><strong>552.9</strong></td><td></td></tr></tbody></table></div>
+<ul>
+<li>
+<p>옆걸음: 최대 자세오차 1.98°, |u| 0.046, |v| > 0.3 지속 13.1 s, v RMS 0.035 → B3·D6 충족</p>
+</li>
+<li>
+<p>위치유지 RMS 0.31 / 0.13 m (D7 1.0)
+<img src="../_attachments/Capstone-VRX-TermProject/2026-11-25_first_full_run_vrx.png" width="auto" height="auto" alt/></p>
+</li>
+<li>
+<p>남은 것: 450 s(B4 2점)보다 103 s 느림(탐색 228 s가 가장 큼), <code>/vrx/contacts</code>로 접촉 직접 세기, 이격은 근사 계산</p>
+</li>
+</ul>
+<h2 id="진행-순서-결정-2026-11-25">진행 순서 결정 (2026-11-25)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#진행-순서-결정-2026-11-25" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><strong>시간 단축은 미션 알고리즘을 확정·완성한 뒤 최적화 단계에서</strong> (사용자 결정). 알고리즘이 바뀌면 다시 해야 하므로
+<ul>
+<li>그때 쓸 분석: 2회차 559 s 중 장애물 157 s, 선회 3회 164 s(한 바퀴 31.4 m인데 35~47 m 돎, 출구 조건 때문), 항로추종 47 s</li>
+<li>후보: 선회 진입점을 출구점으로, 선회·항로 속력 상향, 장애물 구간은 꺾는 점 앞에서만 감속, 도킹 옆걸음 속력·정지 판정 시간</li>
+</ul>
+</li>
+<li>구간 알고리즘은 사용자가 구상한 것을 받아서 구현</li>
+<li>처음 양쪽 부표 통과 단계 추가 예정</li>
+</ul>
+<h2 id="2a-계측-gcs와-접촉-집계-2026-11-25">2a 계측: GCS와 접촉 집계 (2026-11-25)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2a-계측-gcs와-접촉-집계-2026-11-25" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><code>tp_gcs.m</code>: 교수님 <code>TP_gcs.m</code>에서 조종 버튼·키 입력을 뺌(GCS는 모니터링 전용). 그 자리에 임무 상태판(구간·동작 이름 = Stateflow 상태, 경과 시간, 접촉, 타임아웃 구간, WP 판정), 오른쪽은 D4~D7 지령(점선) 대 실제(실선)</li>
+<li><code>ros2/tp_contacts.py</code>: <code>/vrx/contacts</code>를 세어 <code>logs/contacts.csv</code>와 <code>/tp/contacts</code>로. <code>run_all.sh</code>가 띄움
+<ul>
+<li>교수님 <code>rec_gazebo.py</code>는 같은 토픽을 QoS 두 가지로 두 번 구독해 중복으로 셀 위험이 있어 한 번만 구독</li>
+<li>같은 상대와 1 s 안의 보고는 같은 회차. 부표에 기대어 흔들리면 4~5 s마다 새 회차로 세어짐 → 많이 세는 쪽(보수적)</li>
+</ul>
+</li>
+<li>가제보 2회: fail 0, <strong>접촉 0</strong>, 559.2 s, WP1·WP2 채점 기준으로 성공. 일부러 WP1 부표에 밀어 넣어 집계가 되는 것도 확인 (<code>wp1_buoy::link::collision</code>) → 부표가 실제로 충돌체임</li>
+</ul>
+<p><img src="../_attachments/Capstone-VRX-TermProject/2026-11-25_gcs_run2.png" width="auto" height="auto" alt/></p>
+<h2 id="2a-게이트-인지-카메라라이다-통로-2026-11-26">2a 게이트 인지: 카메라·라이다 통로 (2026-11-26)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2a-게이트-인지-카메라라이다-통로-2026-11-26" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>출발점: AMET 피지카 대회 때 만든 통로 플래너 → <a href="../Knowledge/Corridor-Planner-(physicar_planner)" class="internal alias" data-slug="Knowledge/Corridor-Planner-(physicar_planner)">Corridor Planner (physicar_planner)</a>, <a href="../Projects/AMET2026-Physicar" class="internal alias" data-slug="Projects/AMET2026-Physicar">AMET2026 Physicar</a>
+<ul>
+<li>피지카는 카메라 이미지 행마다 도로의 빈 구간을 찾음. VRX는 물이 한 색이라 카메라에 통로가 안 보임 → 같은 일을 <strong>라이다로 내려다본 평면</strong>에서 함</li>
+<li>역할 분담: 라이다 = 부표 위치·거리, 카메라 = 색 이름표만. 교수님 예제처럼 색 덩어리 bbox로 부표를 잡으면 게이트가 겹쳐 보여 상자 하나에 부표 2~3개가 묶임</li>
+</ul>
+</li>
+<li>옮겨 온 생각</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>피지카</th><th>게이트</th></tr></thead><tbody><tr><td>도로인 것을 정의(화이트리스트)</td><td>빨강·초록으로 확인된 덩어리만 통로 경계, 색 모르는 덩어리는 장애물</td></tr><tr><td><code>MAX_PLAUSIBLE_SPAN</code></td><td>덩어리 크기 2 m 이하(부표 지름 1.5 m), 쌍 간격 9 ± 0.9 m</td></tr><tr><td>reachable ∩ survivable band</td><td>목표점까지 직선이 앞 게이트들의 band 를 모두 지나는 가장 긴 앞보기</td></tr><tr><td>콘은 통로가 좁아진 것일 뿐</td><td>목표 직선이 모든 덩어리에서 부표 반지름 + 반폭 + 여유 이상 떨어져야 함</td></tr><tr><td>해제는 odom 전진량으로</td><td>통과는 “안 보여서”가 아니라 GPS 위치가 쌍 선을 band 안에서 넘었는지로</td></tr><tr><td>judgment: 0.4 s 낡으면 무효, 0.5 s 유지</td><td>Simulink <code>GateIn</code>: 새 메시지이고 valid 일 때만, 끊기면 0.5 s 유지 후 알려진 좌표 LOS 로</td></tr></tbody></table></div>
+<ul>
+<li>피지카와 다른 점: 부표를 월드 좌표로 기억함(색은 투표). 화각 80°라 5 m 안쪽 부표는 화면 밖이기 때문. 피지카는 재배치 규정 때문에 기억하지 않는 설계였음</li>
+<li>구성: <code>ros2/gate_corridor.py</code>(rclpy 없는 순수 함수) + <code>ros2/tp_gate_node.py</code>(<code>/tp/gate</code>, 방위·거리만 → C2) + <code>simulink/add_gate_input.m</code> + <code>tp_guidance</code> case 1</li>
+<li>실측으로 고친 것
+<ul>
+<li>물결 반사가 선체 기준 z −0.6~0.47 m 고리로 남음 → 0.5 m 위 점만. 0.25 m 로 두면 부표가 물 고리와 붙어 9 m 덩어리가 됨</li>
+<li>S 자 배치라 1 번 빨강-2 번 초록 대각선이 8.4 m → 간격 조건만으로는 엉뚱한 쌍. “서로 평행한 쌍이 가장 많이 모이는 묶음”을 고름(대각선은 49° 어긋남)</li>
+<li>출발점에서 1 번 빨강이 카메라 43°(화각 밖)라 끝내 색이 안 붙음 → 색 붙은 부표의 규정된 쪽 9 m 에 있는 색 모르는 라이다 부표를 짝으로 추론</li>
+<li>GPS 안테나가 base_link 보다 선미 쪽 0.95 m → TF 로 보정</li>
+<li>가제보 1 회차 선체-부표 0.86 m (LOS 1.82 m) → 접촉 여유 0.4 → 0.8 m, 앞보기 10 → 6 m (게이트 간격 5.5 m 의 두 배라 S 굽이에서 안쪽을 자름) → 1.52 m</li>
+</ul>
+</li>
+</ul>
+<p><img src="../_attachments/Capstone-VRX-TermProject/2026-11-26_gate_g12_dbg.png" width="auto" height="auto" alt/></p>
+<p><em>1·2 번 사이 비스듬한 자리. 왼쪽 카메라의 네모 = 라이다 부표를 화면에 투영한 창(색 = 붙은 이름표), 오른쪽 = 위에서 본 그림(○ 정답, 막대 = 통과 band, ★ 목표점)</em></p>
+<p><img src="../_attachments/Capstone-VRX-TermProject/2026-11-26_gate_off_e_dbg.png" width="auto" height="auto" alt/></p>
+<p><em>출발 직후 동쪽으로 밀린 자리. 가까운 초록은 화각 밖이라 색이 없고, 짝 추론으로 게이트가 됨</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>시험</th><th>결과</th></tr></thead><tbody><tr><td>저장 프레임 9 장 (<code>tools/test_gate_corridor.py</code>)</td><td>9/9, 쌍 중심 오차 최대 0.41 m, 틀린 색 0</td></tr><tr><td>순간이동 39 걸음 (<code>tools/sweep_gate_node.py</code>)</td><td>통과 6/6, 목표점-정답 중심선 최대 0.64 m</td></tr><tr><td>가제보 전 구간 1 회 (여유 고치기 전)</td><td>fail 0, 접촉 0, 578.7 s, GateRun 43.2 s, 인지 침로 100 %</td></tr><tr><td>가제보 GateRun 단독 (<code>scripts/run_gate_only.m</code>, 여유 고친 뒤)</td><td>45.0 s, 선체-부표 1.52 m, 게이트별 횡오차 최대 0.96 m, 접촉 0</td></tr></tbody></table></div>
+<ul>
+<li>GateRun 종료는 아직 알려진 게이트선(북 1.5)으로 판정. 인지 카운트는 각 게이트선 0.05~0.15 m 뒤에 올라감. 인지로 바꿀지는 나중에 정함</li>
+<li>residual RL 과의 관계: 인지는 Guidance 층, residual 은 Control 층이라 직접 겹치지 않음. 주의할 것은 정책 추론을 Simulink 안에 둘 것(C2), residual 을 Hold mode 에서만 켤 것, 인지↔LOS 전환 때 침로 기준값이 튀는 것(변화율 제한 예정)</li>
+</ul>
+<h2 id="2b-장애물회피-w09-회피기-연결-2026-11-26">2b 장애물회피: W09 회피기 연결 (2026-11-26)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2b-장애물회피-w09-회피기-연결-2026-11-26" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>결정: 강의 W09 <code>vfh_avoider</code>(실행 파일) 그대로 + 차단벽 끝 통로마다 굵은 경유점 + Simulink 경계 보호. 지그재그 11 점 → 6 점</li>
+<li><strong>배의 <code>scan</code> 은 이 구간에서 거의 장님</strong>: 라이다 높이(수면 위 1.8 m) 수평 한 줄이라 차단벽(1.2 m)·돔(1.35 m) 위로 지나감. 440 칸 중 16 칸
+<ul>
+<li>→ 점군에서 높이 0.65<del>3 m 띠로 LaserScan 을 만들어(<code>ros2/tp_scan_from_points.py</code>, <code>/tp/scan</code>) 회피기에 remap. 5 자리에서 94</del>100 % 가 실제 장애물 0.6 m 안</li>
+<li>0.5 m 로 두면 WP2 판정 링(표시용, 충돌체 없음)이 잡힘. 가제보 라이다는 시각 형상도 렌더링함</li>
+</ul>
+</li>
+<li>이음새 <code>AvoidIn</code>: W09 AvoidSeam 그대로(oa_flag AND 명령 0.5 s 안). 회피기가 약 33 s 마다 0.1~0.15 s 속력 0 명령을 내는 “stale” 순간이 있어(입력 틈은 없음, RTF 0.97 의 1 s 지연 주기와 일치 → 시각 비교 문제로 추정) 속력 0 명령은 무시하고 마지막 침로 유지</li>
+<li>침로 변화율 25 °/s 제한(GateRun·Avoid), 경계선 2 m 안에서 바깥쪽 침로 성분 막기</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>시행</th><th>결과</th></tr></thead><tbody><tr><td>구간 단독 (경유점 4 곳)</td><td>Avoid 173.9 s, 접촉 0, 최소 이격 1.82 m, 경계까지 7.04 m</td></tr><tr><td><strong>전 구간 연속</strong></td><td>seg 0→7, fail 0, 접촉 0, 571.5 s. GateRun 인지 100 % 통과 6, Avoid 173.1 s 최소 1.85 m</td></tr><tr><td>구간 단독 (경유점 2 곳, 남쪽 통로만)</td><td><strong>실패</strong>: 타임아웃, 접촉 1, 최소 0.08 m. 동 −54 벽이 남쪽을 막는데 그대로 남쪽 목표로 가려다 벽 앞에서 비빔</td></tr></tbody></table></div>
+<ul>
+<li>국소 회피(VFH)는 앞쪽 호만 보므로 20 m 돌아가야 하는 미로는 못 품. 통로 경유점 없이 풀려면 지도 기반 경로 탐색(점유 격자 + A*)이 필요 → 시간이 남으면 후보</li>
+<li>지그재그 LOS(157<del>162 s)보다 12</del>16 s 느림 → 시간 단축 단계에서</li>
+</ul>
+<h2 id="2c-탐색-카메라-중심-고정-옆걸음-선회-2026-11-30">2c 탐색: 카메라 중심 고정 옆걸음 선회 (2026-11-30)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2c-탐색-카메라-중심-고정-옆걸음-선회-2026-11-30" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>설계 (사용자 아이디어): 원 궤적 웨이포인트를 쓰지 않음. 카메라가 틸팅이 안 되므로 선수를 늘 부표 중심에 두고 옆걸음(sway)으로 돎 → 부표가 화면 한가운데에서 안 벗어남
+<ul>
+<li>부표까지는 알려진 좌표로 다가가고, 카메라에 잡히면 그 관측으로 중심을 고침 (사용자 선택)</li>
+<li>바퀴 수는 부표 둘레 각으로 셈. 부표를 보며 돌면 선수각도 똑같이 360° 돎</li>
+</ul>
+</li>
+<li>예전 W08 벡터필드 선회의 문제 (오프라인 비교): 도는 내내 선수-부표 방위 오차 평균 98°. 부표가 옆에 있어 화각 80° 밖 → 선회 중 인지로 중심을 못 고침</li>
+<li>인지 <code>ros2/search_buoy.py</code> → <code>/tp/buoys</code>: 색마다 가장 큰 덩어리(교수님 <code>tp_percep.py</code> 의 빨강·초록·노랑 HSV) 방위 + 그 방위 창 안 라이다 앞면 거리. 반지름은 덩어리 폭에서 추정 (초록은 W09 로이터 기둥이라 게이트 부표 지름을 가정하지 않음)</li>
+<li>Simulink <code>BuoyIn</code>: 알려진 k 번째 좌표 6 m 안 관측만 받음, 0.5 s 넘게 끊기면 알려진 좌표·마지막 추정으로</li>
+<li>유도 (<code>tp_guidance</code> case 10)
+<ul>
+<li>선수 = 중심 방위 + 뒤처짐 적분 보정. 오프라인 1차에서 선수 P-D 정상상태 오차로 평균 10° 뒤처져 옆걸음이 2/3로 줄고 노랑 타임아웃 → 적분 보정으로 0.1°</li>
+<li>반경 = 앞뒤 속도 (0.4 1/s, 상한 0.3 m/s), 접선 = 옆 속도 0.5 m/s 램프</li>
+<li>방향 = 본 색 5 표 (빨강·초록 시계, 노랑 반시계), 궤도에 붙으면 고정</li>
+</ul>
+</li>
+</ul>
+<p><img src="../_attachments/Capstone-VRX-TermProject/2026-11-30_search_o_ylw_270.png" width="auto" height="auto" alt/>
+노랑 선회 원 위 남쪽에서 북향으로 본 화면. 노랑이 한가운데 4.9 m, 멀리 빨강 28 m·초록 26 m 도 잡히지만 BuoyIn 이 알려진 좌표 6 m 밖이라 버림</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>시험</th><th>결과</th></tr></thead><tbody><tr><td>저장 프레임 18 자리 (정면 3, 이동 중 3, 선회 원 위 12)</td><td>18/18, 봐야 할 부표 위치 오차 0.0<del>0.2 m (4.8</del>31 m)</td></tr><tr><td>오프라인 전 구간</td><td>fail 0, 635 s (예전 선회 559 s), 선수-부표 0.1°</td></tr><tr><td><strong>가제보 전 구간 연속</strong></td><td>seg 0→7, <strong>fail 0, 접촉 0, 668.2 s</strong>. 탐색 312.6 s</td></tr></tbody></table></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>가제보 부표별</th><th>선회 시간</th><th>반경(참값)</th><th>선수-부표 오차 평균 / 최대</th><th>인지</th><th>색 → 방향</th></tr></thead><tbody><tr><td>빨강</td><td>79.9 s</td><td>5.29 m</td><td>0.2° / 0.7°</td><td>100 %</td><td>빨강 → 시계</td></tr><tr><td>초록</td><td>71.7 s</td><td>5.28 m</td><td>0.2° / 1.2°</td><td>100 %</td><td>초록 → 시계</td></tr><tr><td>노랑</td><td>93.0 s</td><td>5.28 m</td><td>0.3° / 0.9°</td><td>100 %</td><td>노랑 → 반시계</td></tr></tbody></table></div>
+<ul>
+<li>대가: 전 구간 571.5 → 668.2 s (+97 s). 시간 단축 단계 후보는 옆걸음 속력 0.6, 반경 축소, 360° 뒤 “다음 목표 쪽으로 빠질 수 있을 때까지 더 도는” 규칙(노랑이 긴 이유) 손보기</li>
+</ul>
+<h2 id="2d-도킹-표식-인지와-베이-선택-2026-11-30">2d 도킹: 표식 인지와 베이 선택 (2026-11-30)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2d-도킹-표식-인지와-베이-선택-2026-11-30" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>결정 (사용자): 위치·자세 제어는 수업 W06 접안 3 단계(접근 → 선수각 정렬 → 옆걸음 붙이기)를 그대로 씀(1단계에서 이미 넣어 둠). 도형 인식은 라이브러리(OpenCV 모양 비교). 지정 표식은 <code>setup.m</code> 의 <code>dock_target = {'green', 'circle'}</code> 한 줄</li>
+<li>프레임에서 본 것: 표식은 흰 판(1.8 m, 높이 3 m) 위의 기호. 기둥이 주황, 도크 벽이 파랑이라 <strong>색으로 바로 찾으면 기둥·벽·바다가 표식으로 잡힘</strong>. 관측점(0, 17)에서는 양 옆 판이 화면 밖이고 <strong>WP1 유지점에서는 셋이 다 보임</strong></li>
+<li>인식 순서 (<code>ros2/placard.py</code> → <code>/tp/placards</code>)
+<ol>
+<li>흰 판 찾기 (채도 낮고 아주 밝음. 하늘은 연회색이라 갈림)</li>
+<li>판 네 꼭짓점으로 원근을 펴서 정면 정사각형으로 (<code>cv2.getPerspectiveTransform</code>). 비스듬히 봐도 모양이 안 일그러짐</li>
+<li>기호 윤곽을 정삼각형·원·정사각형 기준 윤곽과 비교: <code>cv2.matchShapes</code>(Hu 모멘트, 회전·크기 불변) + 외접원·외접삼각형·회전사각형 대비 면적비</li>
+<li>색은 교수님 <code>tp_percep.COLORS</code> 다섯 색 투표</li>
+</ol>
+</li>
+<li>베이 선택 (Simulink <code>DockIn</code>): 색·모양이 <strong>둘 다</strong> 지정값과 같은 표식의 방위 광선을 판 선(북 29.38)과 만나게 해 동 좌표 → 가장 가까운 베이. 화면 왼쪽부터 몇 번째인지로 고르지 않음(가까우면 판이 화면 밖으로 나가 차례가 밀림). HoldWP1 동안 표를 쌓아 DockSelect 에 들어가자마자 결정 → 관측점에 안 감</li>
+<li>경로 수정: WP1 에서 동쪽 베이로 곧장 가는 직선이 WP1 부표 위를 지나 접촉 1 회 → 직선이 부표 3.5 m 안이면 부표 북쪽 경유점</li>
+</ul>
+<p><img src="../_attachments/Capstone-VRX-TermProject/2026-11-30_dock_d_wp1_det.png" width="auto" height="auto" alt/>
+WP1 유지점에서 본 표식 셋 (인식 결과 표시)</p>
+<p><img src="../_attachments/Capstone-VRX-TermProject/2026-11-30_dock_d_yaw_r_det.png" width="auto" height="auto" alt/>
+선수가 동쪽으로 15° 틀어진 자리. 빨강 삼각형 판이 벽에 반쯤 가렸는데도 맞힘</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>시험</th><th>결과</th></tr></thead><tbody><tr><td>저장 프레임 10 자리</td><td>10/10, 표식 22 개 오분류 0</td></tr><tr><td>합성 색 바꾸기 (5 색 x 3 모양)</td><td>5/5</td></tr><tr><td>모양 판정 비교 (프레임 + 15~45° 돌린 기준 도형)</td><td><strong>새 판정 31/31, 교수님 <code>shape_of</code> 27/31</strong> (틀어진 시야의 네모를 삼각형으로, 돌린 네모 셋을 놓침)</td></tr></tbody></table></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>가제보 도킹 단독 (순간이동)</th><th>결정 베이</th><th>옆걸음 자세오차 최대</th><th>최대 |u|</th><th>정지점 오차</th></tr></thead><tbody><tr><td>파랑 네모</td><td>1 (서) 맞음</td><td>1.87°</td><td>0.050</td><td>0.04 m</td></tr><tr><td>빨강 삼각형</td><td>3 (동) 맞음</td><td>1.94°</td><td>0.076</td><td>0.05 m</td></tr><tr><td>초록 원형</td><td>2 (가운데) 맞음</td><td>1.86°</td><td>0.046</td><td>0.04 m</td></tr></tbody></table></div>
+<ul>
+<li>채점 문턱: 자세오차 5°, |u| 0.25 m/s → 모두 여유</li>
+<li><strong>가제보 전 구간 (깨끗한 기동, 채점 방식)</strong>: seg 0→7, fail 0, 접촉 0, <strong>657.0 s</strong>. 관측점에 안 가서 2c 때(668.2 s)보다 11 s 줄어듦</li>
+<li>주의: 순간이동 직후 시행에는 t ≈ 0~2 s 에 접촉 1 회가 찍힘(배를 내려놓는 순간). 깨끗한 기동에서는 0</li>
+</ul>
+<h2 id="시간-단축-1차-657--4914-s-2026-11-30">시간 단축 1차: 657 → 491.4 s (2026-11-30)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#시간-단축-1차-657--4914-s-2026-11-30" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>657 s 기록 분해: 선회 3회 246 s(빨강 419°, 노랑 481°까지 돎), Avoid 173 s, 탐색 접근 65 s, Dock 65 s, GateRun 46 s</li>
+<li>바꾼 것
+<ul>
+<li>선회 반경 5 → 4.5 m(4 m는 오프라인 선체-부표 0.43 m라 버림), 옆걸음 0.5 → 0.8 m/s</li>
+<li>반경 오차 적분 추가: 0.8 m/s로 돌면 가제보에서 바깥으로 밀려 5.1 m → 4.67 m</li>
+<li>선회 출구는 “다음 목표 직선이 부표에서 4.2 m 밖”이면 나감(예전은 원 밖으로 향할 때까지 더 돎)</li>
+<li>선회 진입점을 가는 거리와 360° 뒤 더 돌 호를 같이 보고 고름 → 노랑 481° → 416°</li>
+<li>속력: 항로추종 1.2, 이동 1.3, 회피 1.0 m/s, 베이에서 나오는 옆걸음 0.6 m/s(들어갈 때 0.35는 그대로), 유지 5.5 s</li>
+<li>W09 회피기 감속거리 <code>plan.slow_scale_m</code> 4.0 → 2.5 m. 1.8 m는 3 s 줄고 이격 0.86 m라 버림</li>
+</ul>
+</li>
+<li>가제보 전 구간(새로 띄움): 516.1 → 505.5 → <strong>491.4 s, fail 0, 접촉 0</strong>, 최소 이격 0.77 m, 게이트 인지 100 %, 베이 맞음. 커밋 <code>1902d5f</code></li>
+<li>450 s까지 41 s 남음. 대부분 Avoid 147 s(미로 통로 지그재그 96 m)라 속력만으로는 안 줄어듦. 옛 벡터필드 선회로 돌아가도 오프라인 18 s뿐</li>
+</ul>
+<h2 id="시간-단축-23차-4640--4331-s-2026-11-30">시간 단축 2·3차: 464.0 → 433.1 s (2026-11-30)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#시간-단축-23차-4640--4331-s-2026-11-30" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>장애물 구간: 굵은 경유점(통로 4 곳)은 목표가 늘 벽 건너 대각선이라 회피기가 76 % 동안 “막힘”으로 최소 속력(0.47 m/s)
+<ul>
+<li>회피기 목표를 통로 중심선 경유점으로 바꿈 → 회피 침로 26 %. 경로 모서리를 통로 안에서 깎아 119 → 101 m(장애물 이격 그대로)</li>
+<li>회피기 속력에 바닥을 깔면 통로 끝에서 크게 돌다 벽에 닿아 버림</li>
+</ul>
+</li>
+<li>위치유지: 정지점을 0.7 m 지나친 뒤 되돌아가며 0.1 m/s로 6 s 기어 정지 판정을 못 셈 → 정지점 0.9 m 안에서 거의 멈추면 그 자리를 붙잡음</li>
+<li>옆걸음 선회 1.0 m/s, 장애물 구간 1.2 m/s</li>
+<li>가제보 전 구간(창 있음): 464.0 → 463.4 → <strong>433.1 s, fail 0, 접촉 0</strong>, 최소 이격 0.65 m, 인지 모두 정상. 커밋 <code>44224d2</code>, <code>cc7c80e</code></li>
+<li>반복 주행 3회(매번 새로 띄움): 433.1 · 434.2 · 425.0 s, 평균 430.8 s. 셋 다 fail 0·접촉 0, 인지 정상</li>
+<li>주의: 창 없는 모드(<code>run_all.sh headless</code>)는 렌더링이 달라 흰 판이 회색으로 나와 도킹 표식을 못 찾음 → 시험은 창 있는 모드로만. 가제보가 일시정지로 뜬 적 1 번(원인 미확인, 배치 스크립트에서 풂)</li>
+</ul>
+<h2 id="가산점-공통-원칙-2026-12-02-결정">가산점 공통 원칙 (2026-12-02 결정)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#가산점-공통-원칙-2026-12-02-결정" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>가산 기능은 모두 기본이 지금까지 만든 미션 모드이고, GCS 버튼을 눌렀을 때만 켜져서 개입함. 주행 중 외부 지시가 실격 조항(외부 PC 제어·수동 개입)에 걸릴 수 있어서 끌 수 있게 둠</li>
+<li>GCS 출력에 <code>ai_flags</code> 칸을 둠: 값 1 = VLM, 2 = 음성 켬, 4 = 음성 정지(HOLD). F4도 비트 하나(예: 8)를 씀. 같은 값을 <code>/tp/ai_flags</code>로 ROS 노드에 보냄</li>
+<li>채점자 PC에는 Ollama·faster-whisper가 없을 수 있음 → 없으면 버튼에 “없음”이 뜨고 미션은 그대로 돎</li>
+</ul>
+<h2 id="가산점-f1-llm-임무-지시-2026-12-02">가산점 F1: LLM 임무 지시 (2026-12-02)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#가산점-f1-llm-임무-지시-2026-12-02" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>로컬 Ollama qwen2.5:7b. <code>scripts/tp_llm_command.m</code>이 JSON 스키마로 답을 받고, 실패하면 규칙 파서(<code>tp_rule_parser.m</code>)로 넘어감. 기록 <code>logs/llm_log.jsonl</code></li>
+<li>출발 전 지시는 <code>mission_order.txt</code> → <code>setup</code>. 주행 중 지시는 GCS LLM 띠(해석 → 확인 → 적용), 도킹 표식만 바꿀 수 있고 베이 결정 전까지만 받음</li>
+<li>시험 세트 B 정확도: 규칙 50 / LLM v1 69 / v2 78 %. v2는 간접적인 색 표현을 지나치게 거부하는 경향</li>
+<li>가제보: 주행 중 “파랑 네모” 지시로 베이 1 진입(415.0 s), 채점 조건 회귀 fail 0·422.4 s. 커밋 <code>59f2951</code>, <code>ca2d2e4</code></li>
+</ul>
+<h2 id="가산점-f2-vlm-판정-2026-12-02">가산점 F2: VLM 판정 (2026-12-02)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#가산점-f2-vlm-판정-2026-12-02" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>로컬 Ollama qwen2.5vl:7b. <code>ros2/tp_dock_node.py</code>가 <code>/tp/ai_flags</code> bit0를 보고 켜짐, 상태는 <code>/tp/ai_status</code>(꺼짐 / 판정 중 / 적재 중 / 없음)</li>
+<li>오프라인 비교(<code>tools/f2_vlm_eval.py</code>): 흰 판을 잘라 준 분류는 OpenCV = VLM 100 %, 화면 전체를 주면 VLM 70 %. 부표 색은 프롬프트 v1 67~73 % → v2(원기둥이라고 묘사) 100 %</li>
+<li><code>num_ctx 2048</code>로 줄여 GPU 5.2 GB에 맞춤, 적재 7.4 s. 처음엔 가제보 + MATLAB + VLM을 같이 띄우다 메모리가 모자라 작업이 강제로 꺼짐</li>
+<li>가제보 버튼 켬 주행: VLM 호출 253 회, 판정 VLM 1048 / OpenCV 3176, 베이 2 정답, fail 0·423.4 s·접촉 0. 커밋 <code>7c3a9b5</code>. 비교표 <code>docs/f2_compare.md</code></li>
+</ul>
+<h2 id="가산점-f3-음성-지령-2026-12-02">가산점 F3: 음성 지령 (2026-12-02)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#가산점-f3-음성-지령-2026-12-02" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>흐름: GCS [말하기] → 마이크 3 s 녹음 → <code>/tp/voice_wav</code> → <code>tp_voice_node.py</code>(faster-whisper small, int8 CPU) → <code>/tp/voice_text</code> → <code>tp_voice_intent</code>가 정지 / 재개 / 표식 변경 / 거부로 판정</li>
+<li>정지는 Simulink VoiceHold 블록(Guidance와 Control 사이)이 그 순간 위치·선수각을 붙잡아 위치유지 모드로 돌림. 재개하면 하던 임무로 돌아감</li>
+<li>안전장치: 잡음만 들어오면 Whisper가 힌트 문장을 그대로 지어내는 문제 → <code>no_speech_prob > 0.6</code>이면 거부, 정지와 출발 말이 섞이거나 색·모양이 둘 이상이면 거부, LLM이 고른 색·모양 단어가 실제 받아쓴 문장에 있어야 적용</li>
+<li>처음 보는 문장 세트 B(small + 힌트 + LLM): 의도 정확도 90 / 88 / 75 / 61 % (잡음 없음 / 20 / 10 / 0 dB). 잘못된 지령 실행 비율 처음 판 0/5/8/20 % → 최종 0/0/2/4 %</li>
+<li>가제보 전 구간(마이크 대신 Windows TTS wav 주입)
+<ul>
+<li>“정지해” → 9.3 s부터 제자리 유지, 받아쓰기 약 1.1 s. 17.5 s 동안 최대 2.17 m 밀림, 끝까지 0.24 m/s로 감속 중이었음 (완전히 서려면 20 s 넘게 걸림)</li>
+<li>“다시 출발해” → 26.8 s 재개, “도킹은 파란 네모로 가” → 30.8 s 표식 변경 → <strong>베이 1</strong>, fail 0·420.4 s·접촉 0</li>
+</ul>
+</li>
+<li>창 없는 가제보는 카메라 영상이 안 나와 도킹·탐색 실패(fail 32) → 카메라 쓰는 시험은 창을 띄우고 최소화</li>
+<li>MATLAB이 처음 토픽 목록에서 일부 토픽을 못 보는 일 → <code>tp_init</code>이 20 s까지 다시 확인하게 고침</li>
+<li>커밋 <code>0477d82</code>, <code>a0b60b4</code>, <code>535e43a</code>. 비교표 <code>docs/f3_compare_A.md</code>, <code>docs/f3_compare_B.md</code></li>
+<li>남은 것: 실제 마이크로 시험</li>
+</ul>
+<h2 id="가산점-f4-강화학습-계획">가산점 F4 강화학습 계획<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#가산점-f4-강화학습-계획" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>적용 구간: 위치유지 WP1·WP2. 비교 지표는 D7 위치 RMS(기준 ≤ 1.0 m)</li>
+<li>RL 역할: PID 출력에 더하는 보정 입력(residual). 출력 크기를 제한해 정책이 이상해도 PID가 받쳐 줌 → <a href="../Knowledge/Residual-RL" class="internal alias" data-slug="Knowledge/Residual-RL">Residual RL</a>, <a href="../Knowledge/고전제어와-강화학습" class="internal alias" data-slug="Knowledge/고전제어와-강화학습">고전제어와 강화학습</a></li>
+<li>RL Agent 블록을 Simulink 안에 둠. 파이썬 정책은 C2 감점에 걸림</li>
+<li>학습은 오프라인 운동모델(<code>TP_manual_offline.slx</code> 계열)로 돌려 두고, 그동안 다른 구간 작업</li>
+<li><strong>채점 시행에서도 위치유지 구간은 PID + residual로 돎.</strong> F4 기준이 “한 구간 이상을 학습 정책으로 수행”이라 외란 실험에만 쓰면 인정 못 받을 위험이 있음</li>
+<li>비교 조건
+<ul>
+<li>기본 월드: 채점 시행 5회, residual 켬. RL이 실제 구간을 수행했고 완주를 깨지 않는다는 증거 (이득이 작아도 됨)</li>
+<li>외란 월드(복사본에 바람·조류 추가): PID 단독 vs PID + residual. 이득을 보이는 실험, 실패 분석 재료로도 씀</li>
+</ul>
+</li>
+<li>기본 월드 외란이 작은 이유: <code>haeyangnuri.sdf</code>에는 <code>Coast Waves</code>만 있고 바람 플러그인이 없음 (2026-11-25 확인)</li>
+<li>결정 기준: 2a에서 잰 PID RMS가 기본 월드에서 이미 매우 작으면 외란 월드 비교를 중심으로 둠. sim-to-sim 차이로 PID가 나빠지면 기본 월드에서도 residual 이득을 보일 수 있음</li>
+</ul>
+<h2 id="가산점-f4-위치유지-residual-rl-2026-12-09">가산점 F4: 위치유지 residual RL (2026-12-09)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#가산점-f4-위치유지-residual-rl-2026-12-09" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>방식 결정(세션 시작 때): Hold 구간만 기본 켬(12-02 “가산은 기본 꺼짐” 원칙의 예외, F4 기준이 “한 구간을 학습 정책으로 수행”이라서), GCS [RL] 버튼으로 끔. 학습은 오프라인 + 바람 무작위, 비교는 가제보 외란 월드(<code>TP_WIND=&quot;12 4 240&quot; bash run_all.sh</code>)</li>
+<li>학습 환경 <code>rl/</code>: Control의 PID와 운동모델, VRX <code>USVWind</code> 식(세계 축마다 상대풍속 제곱 × 0.5, 돌풍 1차 필터)을 MATLAB 함수로. TD3, 정책 6-64-64-2를 <code>simulink/tp_residual.m</code>이 Simulink 안에서 직접 계산</li>
+<li>안전 장치: 목표점 2 m 안에서만, 보정력 상한 60 N(학습 150 N), 출력 필터 0.5 s, 선수 오차 5° 또는 r 0.1 rad/s 넘으면 3 s 끔</li>
+<li>판 변천과 실패 분석 → <a href="../Knowledge/Residual-RL" class="internal alias" data-slug="Knowledge/Residual-RL">Residual RL</a>. 요약: v1은 지연 없는 모델에서 크게 좋았지만 가제보 기본 월드에서 선수 진동(±12°, 195 N). 원인은 추진기 지연. v2(넓은 지연 무작위)는 학습 실패. v3 + 상한 + 감시로 진동이 사라짐</li>
+<li>PID 게인만 올려도 오프라인 바람 오차가 0.19 → 0.03 m. RL 이득의 상당 부분이 게인 효과였다는 점을 보고서에 함께 적음</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>가제보 (HoldWP1 120 s)</th><th>PID RMS</th><th>PID+RL RMS</th><th>PID 추력</th><th>RL 추력</th></tr></thead><tbody><tr><td>기본 월드</td><td>0.041 · 0.038 m</td><td>0.042 · 0.042 m</td><td>7 N</td><td>12 N</td></tr><tr><td>외란 월드</td><td>0.144 · 0.171 m</td><td>0.136 · 0.125 m</td><td>94·99 N</td><td>75·80 N</td></tr></tbody></table></div>
+<ul>
+<li>외란 월드에서는 감시가 정상 바람 오차에도 걸려 개입이 15 %. 문턱을 15°로 풀면 다시 진동(RMS 0.53 m) → 5°로 둠 (사용자 결정 “지금 설정으로 마무리”)</li>
+<li>전 구간(기본 월드, RL 켬): fail 0·접촉 0·423.0 s. HoldWP2는 서향으로 도는 동안 감시에 걸려 개입 6 %</li>
+<li>저장소: <code>docs/f4_rl.md</code>(표·실패 분석), <code>docs/f4_offline_compare*.md</code>, 커밋 <code>2ad6ccb</code></li>
+</ul>
+<h2 id="4단계-5회-반복-주행과-clone-재현-2026-12-09">4단계: 5회 반복 주행과 clone 재현 (2026-12-09)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4단계-5회-반복-주행과-clone-재현-2026-12-09" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>기본 월드, 매 회차 가제보를 새로 띄워 연속 주행, F4 RL 켬. 5/5 fail 0·접촉 0·도킹 베이 정답, 400.2 / 430.1 / 422.4 / 400.2 / 426.8 s (평균 417.1 s, 전부 450 s 안)</li>
+<li>옆걸음 도킹 B3 문턱 5회 모두 만족 (최대 자세오차 1.84<del>1.92°, 최대 |u| 0.024</del>0.037 m/s, |v|>0.3 지속 12.4~13.1 s)</li>
+<li>새 폴더 <code>git clone</code> 재현: fail 0·421.4 s·접촉 0. 저장소 밖 파일·절대경로 참조 없음</li>
+<li>탐색 선회 반경 4.5 m 유지 결정: 요구조건 3-4절 “5.0 m로 봄”은 배치 가정, 채점(A5·B2)은 1 회전 + 방향뿐</li>
+<li>표는 저장소 <code>docs/rep5_results.md</code>, 커밋 <code>573087c</code>. 남은 것은 녹화, 보고서·발표</li>
+</ul>
+<h2 id="4단계-발표자료-초안과-캡처-2026-12-11">4단계: 발표자료 초안과 캡처 (2026-12-11)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4단계-발표자료-초안과-캡처-2026-12-11" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>발표자료 17장 <code>C:\Archive\VRX\발표자료\VRX_TermProject_최종발표.pptx</code>: 결과 요약 → 전체 구조 → Simulink 최상위·유도·제어·추력배분 → Stateflow·장면 맞대기 → 파이썬 인지 → GCS 플롯 → 반복 집계 → 실패와 대책 → 가산 → 재현 → 부록 F4. 녹화와 실제 마이크 F3은 아직 안 해서 뺌</li>
+<li>제출물 7 캡처 <code>docs/capture/</code> (커밋 <code>9bf4a6e</code>), GCS 화면은 3회차 로그를 <code>tp_gcs</code>에 다시 넣어 그림</li>
+<li>남은 문제: D4·D5 RMS를 채점 정의로 아직 못 냄. 전 구간 그대로면 선수각 25°·u 0.23 m/s, 지령 변화 뒤 3 s를 빼도 선수각 8~9° (기준 5°). 탐색 선회 mode 10에서 크게 벌어짐 → 정의·로그 확인 필요</li>
+</ul>
+<h2 id="4단계-d4d5-수정과-simulink-정리-2026-12-1214">4단계: D4·D5 수정과 Simulink 정리 (2026-12-12~14)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4단계-d4d5-수정과-simulink-정리-2026-12-1214" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>발표자료를 ROS2 텀프 양식(4:3, 22장)으로 다시 만들다가 D4 원인을 찾음: 탐색 선회 중 <code>psi_ref</code>에 앞당김 <code>h_lead</code>(최대 25°)가 섞여 지령-실제 차이가 약 30°로 보였음 → <a href="../Daily/2026-12-12" class="internal" data-slug="Daily/2026-12-12">2026-12-12</a></li>
+<li>D4: 앞당김을 지령에서 빼 선수 제어기 앞먹임 <code>psi_ff</code>로 옮김. 주행은 같고 선회 구간 차이 32° → 13.5°, 정상상태 1.80° (기준 5°), 커밋 <code>e1d582c</code> → <a href="../Daily/2026-12-13" class="internal" data-slug="Daily/2026-12-13">2026-12-13</a></li>
+<li>D5: 선회 구간 구심력을 속도 PI 오차로만 만들던 것이 원인 → <a href="../Knowledge/PI-고리의-구심력-앞먹임" class="internal alias" data-slug="Knowledge/PI-고리의-구심력-앞먹임">PI 고리의 구심력 앞먹임</a>. 고치면 D5 0.18 m/s로 기준 안이지만 평균 455.5 s로 시간 초과가 생겨 기본은 끔</li>
+<li>MissionFSM 차트·최상위·Control 선 정리 (<code>d439ab5</code>~<code>58ba97b</code>), 손 정리본 기준 → <a href="../Daily/2026-12-14" class="internal" data-slug="Daily/2026-12-14">2026-12-14</a></li>
+</ul>
+<h2 id="4단계-녹화발표-덱제출-2026-12-1416">4단계: 녹화·발표 덱·제출 (2026-12-14~16)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4단계-녹화발표-덱제출-2026-12-1416" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>녹화 주행 2회 fail 0·접촉 0, 가산 F1~F4 시연 영상 녹화 → <a href="../Daily/2026-12-14" class="internal" data-slug="Daily/2026-12-14">2026-12-14</a>, <a href="../Daily/2026-12-15" class="internal" data-slug="Daily/2026-12-15">2026-12-15</a></li>
+<li>16:9 발표 덱 13장(영상 7개 자동재생)과 아이패드용 대본 PDF 완성, 전 구간 영상은 배 따라가기 시점으로 다시 녹화(422.7 s 완주)</li>
+<li>제출: 공개 저장소 <a href="https://github.com/yusik36/tp_kaboat" class="external">https://github.com/yusik36/tp_kaboat<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> (README 실행법·파일별 기능, <code>presentation/</code>), PPT 원본은 Releases v1.0. 마지막 커밋 <code>ce014bb</code>(README Ollama 안내) → <a href="../Daily/2026-12-16" class="internal" data-slug="Daily/2026-12-16">2026-12-16</a></li>
+<li>보고서는 안 쓰기로 함. 12-16 12:30 텀프 시험 발표</li>
+</ul>
+<p><strong>최종 발표 덱 그림과 영상</strong> (<code>VRX_TermProject_최종발표.pptx</code>에서 뽑음, 영상은 1280 px로 줄임)</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>구조</th><th></th></tr></thead><tbody><tr><td>MissionFSM Stateflow</td><td><img src="../_attachments/Capstone-VRX-TermProject/2026-12-16_deck_stateflow_missionfsm.png" width="auto" height="auto" alt/></td></tr><tr><td>Simulink 최상위 신호 흐름</td><td><img src="../_attachments/Capstone-VRX-TermProject/2026-12-16_deck_simulink_top.png" width="auto" height="auto" alt/></td></tr><tr><td>임무 순서와 GCS 버튼</td><td><img src="../_attachments/Capstone-VRX-TermProject/2026-12-16_deck_gcs_buttons.png" width="auto" height="auto" alt/></td></tr></tbody></table></div>
+<p>게이트 (카메라 통로 오버레이, 2배속)
+<video src="../_attachments/Capstone-VRX-TermProject/2026-12-16_gate_camera_2x.mp4" controls></video></p>
+<p>탐색 선회 (4배속)
+<video src="../_attachments/Capstone-VRX-TermProject/2026-12-16_search_orbit_4x.mp4" controls></video></p>
+<p>F1 LLM
+<video src="../_attachments/Capstone-VRX-TermProject/2026-12-16_f1_llm_demo.mp4" controls></video></p>
+<p>F2 VLM
+<video src="../_attachments/Capstone-VRX-TermProject/2026-12-16_f2_vlm_demo.mp4" controls></video></p>
+<p>F3 음성 (소리 있음)
+<video src="../_attachments/Capstone-VRX-TermProject/2026-12-16_f3_voice_demo.mp4" controls></video></p>
+<p>F4 Residual RL, 외란 월드 PID 단독 vs PID + RL (3배속)
+<video src="../_attachments/Capstone-VRX-TermProject/2026-12-16_f4_rl_wind_compare.mp4" controls></video></p>
+<p>전 구간 주행 (4배속, 422.7 s, 주행 중 접촉 0)
+<video src="../_attachments/Capstone-VRX-TermProject/2026-12-16_full_run_4x.mp4" controls></video></p>
+<h2 id="열린-질문">열린 질문<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#열린-질문" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled/> 게이트·부표·장애물 좌표를 하드코딩해도 되는가 (요구조건에는 카메라 인지가 주 센서로만 적혀 있음) → 교수님께 확인</li>
+<li class="task-list-item"><input type="checkbox" checked disabled/> PID + residual을 F4의 “학습 정책으로 수행”으로 인정하는가 → 묻지 않고 지금 설계대로 감 (11-30 사용자 결정)</li>
+<li class="task-list-item"><input type="checkbox" disabled/> 탐색을 옆걸음(선수가 부표를 보며 sway)으로 돌아도 “우현·좌현 선회”로 인정하는가 → 교수님께 확인. 위치와 선수가 모두 규정 방향으로 1 회전하지만, 수동조종 실습 문서에는 “부표가 늘 오른쪽에 있게”라는 안내가 있음. 안 되면 <code>G.orbit_style = 0</code></li>
+<li class="task-list-item"><input type="checkbox" disabled/> 도킹 “지정 표식”을 누가, 언제 알려 주는가 (시작 파라미터인지 현장 지정인지) → 교수님께 확인. 지금은 <code>setup.m</code> 의 <code>dock_target</code> 한 줄 (11-30)</li>
+<li class="task-list-item"><input type="checkbox" disabled/> 속도 u·v·r을 오도메트리에서 받아도 되는가, GPS·IMU로만 추정해야 하는가 (오도메트리가 참값이면 실제 경기와 다름) → 0단계 토픽 확인 때 같이 정리</li>
+<li class="task-list-item"><input type="checkbox" disabled/> 15주차 최종 데모 날짜</li>
+<li class="task-list-item"><input type="checkbox" disabled/> <code>Coast Waves</code> 파랑 세기가 위치유지에 얼마나 영향을 주는가 (2a에서 측정)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled/> 외란 월드에서 바람·조류를 어떤 플러그인과 크기로 넣을지 → VRX <code>USVWind</code>, 평균 12 m/s·돌풍 이득 4·방향 240° (조류 플러그인은 VRX에 없음, 12-09)</li>
+</ul>
+<h2 id="연결">연결<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#연결" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><a href="../Research-Direction" class="internal alias" data-slug="Research-Direction">Research Direction</a></li>
+<li><a href="../Projects/MILS-HILS" class="internal alias" data-slug="Projects/MILS-HILS">MILS HILS</a> (대학원 캡스톤, 별개 과제)</li>
+</ul></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>그래프 뷰</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-73" aria-expanded="true"><h3>목차</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-1" class="toc-content overflow"><li class="depth-0"><a href="#캡스톤디자인-텀프로젝트-vrx-kaboat-종합임무" data-for="캡스톤디자인-텀프로젝트-vrx-kaboat-종합임무">캡스톤디자인 텀프로젝트 (VRX KABOAT 종합임무)</a></li><li class="depth-1"><a href="#자료-위치" data-for="자료-위치">자료 위치</a></li><li class="depth-1"><a href="#임무-사슬" data-for="임무-사슬">임무 사슬</a></li><li class="depth-1"><a href="#채점-요약" data-for="채점-요약">채점 요약</a></li><li class="depth-1"><a href="#작업-분할-원칙" data-for="작업-분할-원칙">작업 분할 원칙</a></li><li class="depth-1"><a href="#단계" data-for="단계">단계</a></li><li class="depth-1"><a href="#stateflow-상태-설계-2026-11-25-결정" data-for="stateflow-상태-설계-2026-11-25-결정">Stateflow 상태 설계 (2026-11-25 결정)</a></li><li class="depth-1"><a href="#신호-정의-2026-11-25" data-for="신호-정의-2026-11-25">신호 정의 (2026-11-25)</a></li><li class="depth-1"><a href="#1a-nav-검증-2026-11-25" data-for="1a-nav-검증-2026-11-25">1a Nav 검증 (2026-11-25)</a></li><li class="depth-1"><a href="#1b-control-검증-2026-11-25" data-for="1b-control-검증-2026-11-25">1b Control 검증 (2026-11-25)</a></li><li class="depth-1"><a href="#1단계-뼈대-완료-첫-전-구간-연속-주행-2026-11-25" data-for="1단계-뼈대-완료-첫-전-구간-연속-주행-2026-11-25">1단계 뼈대 완료: 첫 전 구간 연속 주행 (2026-11-25)</a></li><li class="depth-1"><a href="#진행-순서-결정-2026-11-25" data-for="진행-순서-결정-2026-11-25">진행 순서 결정 (2026-11-25)</a></li><li class="depth-1"><a href="#2a-계측-gcs와-접촉-집계-2026-11-25" data-for="2a-계측-gcs와-접촉-집계-2026-11-25">2a 계측: GCS와 접촉 집계 (2026-11-25)</a></li><li class="depth-1"><a href="#2a-게이트-인지-카메라라이다-통로-2026-11-26" data-for="2a-게이트-인지-카메라라이다-통로-2026-11-26">2a 게이트 인지: 카메라·라이다 통로 (2026-11-26)</a></li><li class="depth-1"><a href="#2b-장애물회피-w09-회피기-연결-2026-11-26" data-for="2b-장애물회피-w09-회피기-연결-2026-11-26">2b 장애물회피: W09 회피기 연결 (2026-11-26)</a></li><li class="depth-1"><a href="#2c-탐색-카메라-중심-고정-옆걸음-선회-2026-11-30" data-for="2c-탐색-카메라-중심-고정-옆걸음-선회-2026-11-30">2c 탐색: 카메라 중심 고정 옆걸음 선회 (2026-11-30)</a></li><li class="depth-1"><a href="#2d-도킹-표식-인지와-베이-선택-2026-11-30" data-for="2d-도킹-표식-인지와-베이-선택-2026-11-30">2d 도킹: 표식 인지와 베이 선택 (2026-11-30)</a></li><li class="depth-1"><a href="#시간-단축-1차-657--4914-s-2026-11-30" data-for="시간-단축-1차-657--4914-s-2026-11-30">시간 단축 1차: 657 → 491.4 s (2026-11-30)</a></li><li class="depth-1"><a href="#시간-단축-23차-4640--4331-s-2026-11-30" data-for="시간-단축-23차-4640--4331-s-2026-11-30">시간 단축 2·3차: 464.0 → 433.1 s (2026-11-30)</a></li><li class="depth-1"><a href="#가산점-공통-원칙-2026-12-02-결정" data-for="가산점-공통-원칙-2026-12-02-결정">가산점 공통 원칙 (2026-12-02 결정)</a></li><li class="depth-1"><a href="#가산점-f1-llm-임무-지시-2026-12-02" data-for="가산점-f1-llm-임무-지시-2026-12-02">가산점 F1: LLM 임무 지시 (2026-12-02)</a></li><li class="depth-1"><a href="#가산점-f2-vlm-판정-2026-12-02" data-for="가산점-f2-vlm-판정-2026-12-02">가산점 F2: VLM 판정 (2026-12-02)</a></li><li class="depth-1"><a href="#가산점-f3-음성-지령-2026-12-02" data-for="가산점-f3-음성-지령-2026-12-02">가산점 F3: 음성 지령 (2026-12-02)</a></li><li class="depth-1"><a href="#가산점-f4-강화학습-계획" data-for="가산점-f4-강화학습-계획">가산점 F4 강화학습 계획</a></li><li class="depth-1"><a href="#가산점-f4-위치유지-residual-rl-2026-12-09" data-for="가산점-f4-위치유지-residual-rl-2026-12-09">가산점 F4: 위치유지 residual RL (2026-12-09)</a></li><li class="depth-1"><a href="#4단계-5회-반복-주행과-clone-재현-2026-12-09" data-for="4단계-5회-반복-주행과-clone-재현-2026-12-09">4단계: 5회 반복 주행과 clone 재현 (2026-12-09)</a></li><li class="depth-1"><a href="#4단계-발표자료-초안과-캡처-2026-12-11" data-for="4단계-발표자료-초안과-캡처-2026-12-11">4단계: 발표자료 초안과 캡처 (2026-12-11)</a></li><li class="depth-1"><a href="#4단계-d4d5-수정과-simulink-정리-2026-12-1214" data-for="4단계-d4d5-수정과-simulink-정리-2026-12-1214">4단계: D4·D5 수정과 Simulink 정리 (2026-12-12~14)</a></li><li class="depth-1"><a href="#4단계-녹화발표-덱제출-2026-12-1416" data-for="4단계-녹화발표-덱제출-2026-12-1416">4단계: 녹화·발표 덱·제출 (2026-12-14~16)</a></li><li class="depth-1"><a href="#열린-질문" data-for="열린-질문">열린 질문</a></li><li class="depth-1"><a href="#연결" data-for="연결">연결</a></li><li class="overflow-end"></li></ul></div><div class="backlinks"><h3>백링크</h3><ul id="list-2" class="overflow"><li><a href="../Daily/2026-11-25" class="internal">2026-11-25</a></li><li><a href="../Daily/2026-11-26" class="internal">2026-11-26</a></li><li><a href="../Daily/2026-11-30" class="internal">2026-11-30</a></li><li><a href="../Daily/2026-12-02" class="internal">2026-12-02</a></li><li><a href="../Daily/2026-12-09" class="internal">2026-12-09</a></li><li><a href="../Daily/2026-12-11" class="internal">2026-12-11</a></li><li><a href="../Daily/2026-12-12" class="internal">2026-12-12</a></li><li><a href="../Daily/2026-12-13" class="internal">2026-12-13</a></li><li><a href="../Daily/2026-12-14" class="internal">2026-12-14</a></li><li><a href="../Daily/2026-12-15" class="internal">2026-12-15</a></li><li><a href="../Daily/2026-12-16" class="internal">2026-12-16</a></li><li><a href="../Knowledge/Corridor-Planner-(physicar_planner)" class="internal">Corridor Planner (physicar_planner)</a></li><li><a href="../Knowledge/Residual-RL" class="internal">Residual RL</a></li><li><a href="../Projects/MILS-HILS" class="internal">MILS HILS</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.5.2</a> © 2026</p><ul></ul></footer></div></div></body><script type="application/javascript">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module">function f(i,e){if(!i)return;function r(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function t(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}i?.addEventListener("click",r),window.addCleanup(()=>i?.removeEventListener("click",r)),document.addEventListener("keydown",t),window.addCleanup(()=>document.removeEventListener("keydown",t))}function y(i){for(;i.firstChild;)i.removeChild(i.firstChild)}var h=class{constructor(e,r){this.container=e;this.content=r;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),r=this.onMouseMove.bind(this),t=this.onMouseUp.bind(this),o=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",r),document.addEventListener("mouseup",t),window.addEventListener("resize",o),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",r),()=>document.removeEventListener("mouseup",t),()=>window.removeEventListener("resize",o))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let r=this.createButton("+",()=>this.zoom(.1)),t=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(t),e.appendChild(o),e.appendChild(r),this.container.appendChild(e)}createButton(e,r){let t=document.createElement("button");return t.textContent=e,t.className="mermaid-control-button",t.addEventListener("click",r),window.addCleanup(()=>t.removeEventListener("click",r)),t}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}zoom(e){let r=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),t=this.content.getBoundingClientRect(),o=t.width/2,n=t.height/2,c=r-this.scale;this.currentPan.x-=o*c,this.currentPan.y-=n*c,this.scale=r,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){this.scale=1;let e=this.content.querySelector("svg");this.currentPan={x:e.getBoundingClientRect().width/2,y:e.getBoundingClientRect().height/2},this.updateTransform()}},C=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],E;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;E||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let r=E.default,t=new WeakMap;for(let n of e)t.set(n,n.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let a=t.get(s);a&&(s.innerHTML=a)}let n=C.reduce((s,a)=>(s[a]=window.getComputedStyle(document.documentElement).getPropertyValue(a),s),{}),c=document.documentElement.getAttribute("saved-theme")==="dark";r.initialize({startOnLoad:!1,securityLevel:"loose",theme:c?"dark":"base",themeVariables:{fontFamily:n["--codeFont"],primaryColor:n["--light"],primaryTextColor:n["--darkgray"],primaryBorderColor:n["--tertiary"],lineColor:n["--darkgray"],secondaryColor:n["--secondary"],tertiaryColor:n["--tertiary"],clusterBkg:n["--light"],edgeLabelBackground:n["--highlight"]}}),await r.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let n=0;n<e.length;n++){let v=function(){let g=l.querySelector("#mermaid-space"),m=l.querySelector(".mermaid-content");if(!m)return;y(m);let w=c.querySelector("svg").cloneNode(!0);m.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new h(g,m)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},c=e[n],s=c.parentElement,a=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(a),L=a.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),f(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript"></script><script src="../postscript.js" type="module"></script></html>
